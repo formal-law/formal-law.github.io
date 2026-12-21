@@ -20,6 +20,21 @@ async function check(browser, root) {
     assert((await page.locator("body").innerText()).length > 100);
     console.log(await page.title());
   }
+  const query = "#filing?ask=credit.personal(Ada,licence)&ask=duty.met(Ada,licence)&ask=duty.met(Bo,licence)";
+  await page.setViewportSize({width: 375, height: 780});
+  await page.goto(root + query);
+  await page.waitForSelector(".qJoint tbody button");
+  assert.equal(page.url(), root + "examples/" + query);
+  assert.equal(await page.locator(".qJoint tbody tr:has(button)").count(), 4);
+  await page.locator(".qJoint tbody button").first().click();
+  assert.equal(await page.locator(".qJoint tbody tr:visible").count(), 5);
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.goto(root + "examples/reading/B-he.html");
+  assert.equal(await page.getAttribute("html", "dir"), "rtl");
+  assert.equal(await page.locator("fieldset").count(), 16);
+  assert.equal(await page.locator("form[action]").count(), 0);
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  console.log("Joint answers and a Hebrew reading sheet.");
   assert.deepEqual(errors, []);
 }
 

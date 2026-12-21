@@ -10,12 +10,44 @@
   },
   "examples": {
     "source": "examples",
-    "release": "f89dd064c7832c7a2c2bd8d1ea264ea842c94d30",
-    "reader": "624bd9f24804f66c41a4a38bef7d9986fa0101c5",
+    "release": "3f29c972611212d60f3a1240577429b486bc59e9",
+    "reader": "20dcc729886fd6ca33335ddab5485360e84bfaee",
     "files": {
       "index.html": [
         "index.html",
-        "99746c582172496f4a48c4d85c1b0ee58e0c0bebc18de68ae261d0418d852cc8"
+        "49aa90ddcfb2fe4b6c99692f3659e147574b1b755594de8a9fee0ac61a0833a0"
+      ],
+      "reading/A-en.html": [
+        "reading/A-en.html",
+        "0d3ef361a7768e795b57cb64a5f5f32fb971e9e659dac1962da2fa2021e77847"
+      ],
+      "reading/A-he.html": [
+        "reading/A-he.html",
+        "1765d8c7be6140323c9f965b626844e1a5da97a22e492a1bdebb3b6a29e9a61d"
+      ],
+      "reading/B-en.html": [
+        "reading/B-en.html",
+        "31f53cbbb77654d11bd157db2584cdd9a15c3720eeea8ffdf7aaaf3ef7b31b97"
+      ],
+      "reading/B-he.html": [
+        "reading/B-he.html",
+        "1e759b59aa3e23cd9ddd6a5243211db8701557a36b9ca1a37eb3607ac872e7fc"
+      ],
+      "reading/C-en.html": [
+        "reading/C-en.html",
+        "55da413ab958de80386c7d2b1b2d1e8e3fe72a668b370ac15e2cd3f8ca51f9ca"
+      ],
+      "reading/C-he.html": [
+        "reading/C-he.html",
+        "fe1076850e1b2ecd2eadc8096e1d795baf37a90caff111c57475131b7a416bc0"
+      ],
+      "reading/D-en.html": [
+        "reading/D-en.html",
+        "f61745e7ddf9a98d77a21191d436531c2339293ff7a5b1e2361b2e7bad878d4a"
+      ],
+      "reading/D-he.html": [
+        "reading/D-he.html",
+        "31c55e6058c3c5ce530e10a8919dbc621c091d4c9803ed26cf8867514c26e0e0"
       ]
     }
   },
@@ -183,9 +215,9 @@
   },
   "israel": {
     "source": "register",
-    "release": "6de845c3f7979af4524f14244f0076048e260fc4",
-    "reader": "624bd9f24804f66c41a4a38bef7d9986fa0101c5",
-    "hereby": "f89dd064c7832c7a2c2bd8d1ea264ea842c94d30",
+    "release": "ae1dab073e8c4203b3164a878f719e0ba1bfec49",
+    "reader": "20dcc729886fd6ca33335ddab5485360e84bfaee",
+    "hereby": "3f29c972611212d60f3a1240577429b486bc59e9",
     "tools": "e547fb66d3f831c0053929778acbaaa048fa953b",
     "editions": "a2d6973da15815d0463f90da77a3e706636e7131",
     "archive": true,
@@ -248,7 +280,7 @@
       ],
       "hebrew.js": [
         "hebrew.js",
-        "a10960d671aaa4c82e2675a491de4437d083ea1f49ca9f3cb8c8a3d6363313fc"
+        "bbd9d0aba2c73bff8158e084b50572b90589ff2c10d42b6c40f7a5b510984499"
       ],
       "index.html": [
         "index.html",
@@ -260,7 +292,7 @@
       ],
       "inflection.js": [
         "inflection.js",
-        "cc9af49a42acf1bb66dc805f5d9a6ab4099b0028b7aaa1303e36d735327768f6"
+        "f95b90dd9b3474fedf11fab1134c9cb457f370350ddbd3fd7667bb29b915e250"
       ],
       "keys.mjs": [
         "keys.mjs",
@@ -301,6 +333,10 @@
       "structure.js": [
         "structure.js",
         "94b6ef688da91ee1d07df15afd0fe9e0307b47c4d00bc0b6ff6e5406cff6b9f1"
+      ],
+      "subjects.mjs": [
+        "subjects.mjs",
+        "2de00c6d7c49cd3c5483f66e109847cfdc9d1d2a9e06c39e16327145e1dbd982"
       ],
       "terms.js": [
         "terms.js",
