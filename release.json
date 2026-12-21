@@ -10,12 +10,12 @@
   },
   "examples": {
     "source": "examples",
-    "release": "e9b962a6ef989b2eabb3de16cac55f7f3bdf89b8",
-    "reader": "d04c95bcd5b78751c0d6591a78f3418b404efa64",
+    "release": "cf41fbbdd9e17236381210325b3233296c17ac64",
+    "reader": "973cc77eacb4a77fa0c8e85ad46e0e5cc5566ea3",
     "files": {
       "index.html": [
         "index.html",
-        "997515e01a7fcc15b46809617a28d09c4f2fc67c3e62973835cc2d462b3137c3"
+        "27d1a06ec83440030aa40775e859022c84b697b7c1d9d7b7c5ea91b1352bce31"
       ]
     }
   },
@@ -183,9 +183,9 @@
   },
   "israel": {
     "source": "register",
-    "release": "bd6b1d5487b07494c68dfbb0b27a9169a9b80b3e",
-    "reader": "6235b2c14c4888a0ab59df490a0971114d275354",
-    "hereby": "e9b962a6ef989b2eabb3de16cac55f7f3bdf89b8",
+    "release": "f3336e94a6ec2c7729a6f0c3aa75aaa560d3774e",
+    "reader": "973cc77eacb4a77fa0c8e85ad46e0e5cc5566ea3",
+    "hereby": "cf41fbbdd9e17236381210325b3233296c17ac64",
     "tools": "e547fb66d3f831c0053929778acbaaa048fa953b",
     "editions": "a2d6973da15815d0463f90da77a3e706636e7131",
     "archive": true,
@@ -216,7 +216,7 @@
       ],
       "arguments.js": [
         "arguments.js",
-        "2e144e952094e1895fb3fa371f636c6750033cc280c698225ae56b40af6c1d79"
+        "78b6c6b00238a936214adc4cc201d1e425b0139b3d0f19a41de856e6ebcb6ce3"
       ],
       "assertions.js": [
         "assertions.js",
@@ -224,7 +224,7 @@
       ],
       "atom.js": [
         "atom.js",
-        "af700aad1504a4153c3733e7d62f29e3fb13008c07426587bc7caad4d7636005"
+        "f17953953d383546d5b1a36fd973a8e80da33fb40d28ccaa464658ea8408478b"
       ],
       "declarations.js": [
         "declarations.js",
@@ -248,7 +248,7 @@
       ],
       "hebrew.js": [
         "hebrew.js",
-        "808bc60f5644e5b5168f7ea493da5c991fa02b735a4314a051bb70e4a51bae57"
+        "d5fb28cfb42e614482fac06e4ab3331f816695bd1ea924ae753b2e7bf9be5b2f"
       ],
       "index.html": [
         "index.html",
@@ -260,7 +260,7 @@
       ],
       "inflection.js": [
         "inflection.js",
-        "f0cbb0f556582c97fc5d1c7e5f492b2634f11c7850eca6ddcc3956b08023b0af"
+        "96ff9fccc70b82ddafdf7d3a924be4cdad1009ada087192d2028852f254d01a3"
       ],
       "keys.mjs": [
         "keys.mjs",
@@ -280,11 +280,11 @@
       ],
       "reader.css": [
         "reader.css",
-        "e2f522688c5e522ed75377caadfadb1677c5a9e725667f824cb2bef9269b9a1d"
+        "57e956fa9e6a856d2181a8eabc202586e241a8da91501ec1649104b03e657404"
       ],
       "reader.js": [
         "reader.js",
-        "2a5fca7251b9ed808a3c1176261619bddfff0da5d4ab369a482d7263b7123264"
+        "0a02e72319f3bb900abb20cf05ff5f866db183e25283be779d494aa39c227bed"
       ],
       "reading.mjs": [
         "reading.mjs",
@@ -304,7 +304,7 @@
       ],
       "terms.js": [
         "terms.js",
-        "58a1bd5c0aa63de81ed8adf84d968e36cb4142f52eec9e2480d30464904aa5a6"
+        "88413bf811069dcbec93b6c27ba654565c77ded14b1c0c83d528e70ec9c50aa2"
       ],
       "verbs.js": [
         "verbs.js",
