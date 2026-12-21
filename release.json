@@ -10,12 +10,12 @@
   },
   "examples": {
     "source": "examples",
-    "release": "303ee4506408f3067e4f308e2eecae46a2626de0",
-    "reader": "c7dabb7aaa8311e271d22fb3bb763213ba5dfea3",
+    "release": "695498de1d1140a33ff83e0e4414b6849df833b6",
+    "reader": "5e2cd72d1f4e50468a81b0c835ba04186bc5d2ea",
     "files": {
       "index.html": [
         "index.html",
-        "21702648a0300b1474e3700736f919cd819e32a0f1440806bcf54127cf427bb6"
+        "2d53152e9c442cf7f2468e15c591b830f5da5436ae3cd7aed417408b04da1b7a"
       ],
       "reading/A-en.html": [
         "reading/A-en.html",
