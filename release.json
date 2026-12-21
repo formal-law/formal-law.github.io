@@ -182,8 +182,8 @@
   },
   "israel": {
     "source": "register",
-    "release": "7cbd37f5cb859e5dcb99c015f0c0e65b03faec9a",
-    "reader": "974d9a49c95a4209aeeadf93e577cd2d7c3c2180",
+    "release": "208aefa72185aa5598a9e8e5f504b9614d844a20",
+    "reader": "d634c6a854abff5b12252bd12fed97ddf88d47ff",
     "hereby": "7ecf1366ef41a5e3d7f183fb133b0302162e666d",
     "tools": "b340bea51b117551759d6067c7ab648f1b9fc94d",
     "editions": "a2d6973da15815d0463f90da77a3e706636e7131",
@@ -211,7 +211,7 @@
       ],
       "atom.js": [
         "atom.js",
-        "b51dd596777106a5f53c0acfa8c275489299603fc4663e90254094a226e62013"
+        "af700aad1504a4153c3733e7d62f29e3fb13008c07426587bc7caad4d7636005"
       ],
       "distinctions.mjs": [
         "distinctions.mjs",
@@ -219,11 +219,15 @@
       ],
       "he.js": [
         "he.js",
-        "9972605e56d12df66a256ea248561d51be17e1f5ff9f5e55057fe916866b98e4"
+        "be0cb5c594d157896d0c77d184418bb569b00fac0648db61c44b91348f0ea009"
+      ],
+      "hebrew-terms.js": [
+        "hebrew-terms.js",
+        "ec78d6e448db269a8d0c14d3e498764ee1e97d6bc43a9270195bfa6e57441b19"
       ],
       "hebrew.js": [
         "hebrew.js",
-        "ecb985d4bb41d26e3f632f1ecbea89578b190193a59c538c395f355f4292e259"
+        "0d7641e36d24db9d64aa45ea79f05e03a039a72ca876472c16e1a7884a9575ef"
       ],
       "index.html": [
         "index.html",
@@ -235,7 +239,7 @@
       ],
       "inflection.js": [
         "inflection.js",
-        "426cb04ba8d352dbe991a3a77f77cea51eb64d1d70644e046b524826c1e6c72b"
+        "0532c46c462926b11e46d8ac5cd99ceaa6d7f23e8249f3afd800423c83077b5f"
       ],
       "keys.mjs": [
         "keys.mjs",
@@ -271,7 +275,7 @@
       ],
       "terms.js": [
         "terms.js",
-        "8598171ae161c1653bb90174da105d10ab42b1bc9ebc14fb244a4d958be28381"
+        "ebd6a8281424e2fa631aeeb2987e70ae6cfb0f585c8baa5f75c129980e6b873d"
       ],
       "verbs.js": [
         "verbs.js",
@@ -279,7 +283,7 @@
       ],
       "vocabulary.js": [
         "vocabulary.js",
-        "00423a6805c53691b953df26d52a6a3083bbc25c5529c3256ca5b9cc62ef844d"
+        "81b3c316e5893500ea675c4ebe9a0717e86a0793024c23fb44dccd9700ca2873"
       ]
     }
   }
