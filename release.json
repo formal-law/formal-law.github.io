@@ -182,8 +182,8 @@
   },
   "israel": {
     "source": "register",
-    "release": "262732d8a11318ceb2aa13148d5fc7e2ab4c1f47",
-    "reader": "0fd219ec027e0be4c793934dc86fa419122b11cb",
+    "release": "7cbd37f5cb859e5dcb99c015f0c0e65b03faec9a",
+    "reader": "974d9a49c95a4209aeeadf93e577cd2d7c3c2180",
     "hereby": "7ecf1366ef41a5e3d7f183fb133b0302162e666d",
     "tools": "b340bea51b117551759d6067c7ab648f1b9fc94d",
     "editions": "a2d6973da15815d0463f90da77a3e706636e7131",
@@ -211,7 +211,7 @@
       ],
       "atom.js": [
         "atom.js",
-        "80e2bbd42fd7af92e6f89ad9567d076e99ef9484c519ee268bcda0e0927b6be9"
+        "b51dd596777106a5f53c0acfa8c275489299603fc4663e90254094a226e62013"
       ],
       "distinctions.mjs": [
         "distinctions.mjs",
@@ -219,11 +219,11 @@
       ],
       "he.js": [
         "he.js",
-        "df16eecc3eb2a2c1e5af0a9c6ee4a46303dc385a6ab4bb11b7ae57684b60dfcb"
+        "9972605e56d12df66a256ea248561d51be17e1f5ff9f5e55057fe916866b98e4"
       ],
       "hebrew.js": [
         "hebrew.js",
-        "de524292ccf59808b54038a71ff84aab45e8d2ef21472a960513cf9986170a42"
+        "ecb985d4bb41d26e3f632f1ecbea89578b190193a59c538c395f355f4292e259"
       ],
       "index.html": [
         "index.html",
@@ -235,7 +235,7 @@
       ],
       "inflection.js": [
         "inflection.js",
-        "d803cb1984a979a8253498a520ce24dd4e1201d7d639ff3113cf21e82270e689"
+        "426cb04ba8d352dbe991a3a77f77cea51eb64d1d70644e046b524826c1e6c72b"
       ],
       "keys.mjs": [
         "keys.mjs",
@@ -243,7 +243,7 @@
       ],
       "layout.js": [
         "layout.js",
-        "af7efb7e7e7401c5d9abd9f638b7cbd5f0f3b26c1064e5e54cc4db747b1f88ec"
+        "a86365e7afa17ccb4bf2d67f9b2545721c264b917278eca13a5d85ec558c8272"
       ],
       "measurements.js": [
         "measurements.js",
@@ -255,11 +255,11 @@
       ],
       "reader.css": [
         "reader.css",
-        "947db6b76b1e520d1f4ea642857dd1fd45a9d7af4094da8bf6bc47c07c206ea0"
+        "b56f12997c911703b74152e3d1c4df911e886a97b00f2f5646b60bbcd5bb3a9e"
       ],
       "reader.js": [
         "reader.js",
-        "5633bc7e1f90be731c9ece175be9b797bc1b689ae4b455b9f928afe2f51f4de4"
+        "4410c7ed785ff1830c04df4dd84683a0cf03a1315f0631ee4ceb5b346a0160bb"
       ],
       "roles.js": [
         "roles.js",
@@ -271,11 +271,15 @@
       ],
       "terms.js": [
         "terms.js",
-        "f6f5fa2056da51652b04464d1109ed9469b37e829f897bfaad0df4b48f8e2dff"
+        "8598171ae161c1653bb90174da105d10ab42b1bc9ebc14fb244a4d958be28381"
       ],
       "verbs.js": [
         "verbs.js",
         "7bcb47153eb672bf05ba21164f0ef7baa71947247cc8de01af9f34347de01397"
+      ],
+      "vocabulary.js": [
+        "vocabulary.js",
+        "00423a6805c53691b953df26d52a6a3083bbc25c5529c3256ca5b9cc62ef844d"
       ]
     }
   }
