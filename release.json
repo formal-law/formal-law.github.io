@@ -9,12 +9,13 @@
     }
   },
   "examples": {
-    "source": "pages",
-    "release": "dc2fcf8bb0e29496eae96cd9815cebfefa1fa65b",
+    "source": "examples",
+    "release": "52e112ad3bbdd75f83d05c50e9d06cdf25d6e6b7",
+    "reader": "939c970ace84a713c8cedca97af627e206e66930",
     "files": {
       "index.html": [
         "index.html",
-        "da6b7ceefb627c6dd050b6582f4d35663ae653833b17ca365045c85a56a4bfa6"
+        "46237ece1f69e5ab7cc21d9121ba6c4d6662a78898c2848d2d3345549e8538bb"
       ]
     }
   },
@@ -182,10 +183,10 @@
   },
   "israel": {
     "source": "register",
-    "release": "aa5cbe6be8ca82cd0f58ed8d88ff8ac39dd43176",
-    "reader": "4fc0db190e3b7eed43efd3dcb3922358d3a1356d",
-    "hereby": "3866bb2d5c1700c1b3a9cddf521e088480fa4cd0",
-    "tools": "1077cc0761a7937893518cefaac62f211514472b",
+    "release": "2533e7fe83144ad57b3051454ace88f7f05a9af7",
+    "reader": "939c970ace84a713c8cedca97af627e206e66930",
+    "hereby": "52e112ad3bbdd75f83d05c50e9d06cdf25d6e6b7",
+    "tools": "e547fb66d3f831c0053929778acbaaa048fa953b",
     "editions": "a2d6973da15815d0463f90da77a3e706636e7131",
     "archive": true,
     "files": {
@@ -215,7 +216,7 @@
       ],
       "arguments.js": [
         "arguments.js",
-        "1b68928098e4dbca860e05f6d48d63980530f589336fb91a48555451c7029569"
+        "2e144e952094e1895fb3fa371f636c6750033cc280c698225ae56b40af6c1d79"
       ],
       "assertions.js": [
         "assertions.js",
@@ -283,7 +284,11 @@
       ],
       "reader.js": [
         "reader.js",
-        "9c5188afcbefa723210a09b979297ec57784d5439351b32f3008d667eb869cd1"
+        "2a5fca7251b9ed808a3c1176261619bddfff0da5d4ab369a482d7263b7123264"
+      ],
+      "reading.mjs": [
+        "reading.mjs",
+        "64c0392f1b9b07f0d3480a91462fb88f8723972d4ec2f5ac7d81be44f6f4a147"
       ],
       "roles.js": [
         "roles.js",
@@ -291,7 +296,7 @@
       ],
       "scope.mjs": [
         "scope.mjs",
-        "54570ff66bf06858da246acf200ec174e3b3a6430ffc48f40bbf5e287f51491d"
+        "5e5fc342521e620d0ab4736b306b22412ce031431fb2a830e55ed59ccd523d46"
       ],
       "structure.js": [
         "structure.js",
