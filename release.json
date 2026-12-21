@@ -182,8 +182,8 @@
   },
   "israel": {
     "source": "register",
-    "release": "f81ffc26c3d0943943bbd9d0bf01d357a0e67de2",
-    "reader": "f8070b0b1aef392409cdffad9940cc326216c880",
+    "release": "2347c425eaf19b89eeb6d9d21eaa6cc782df31d5",
+    "reader": "643333450cd9c6d4a400bf3a8b92ea04f5692f9a",
     "hereby": "7ecf1366ef41a5e3d7f183fb133b0302162e666d",
     "tools": "ff49e2875457b9a96465626e0a51476b966feb12",
     "editions": "a2d6973da15815d0463f90da77a3e706636e7131",
@@ -219,7 +219,7 @@
       ],
       "hebrew.js": [
         "hebrew.js",
-        "dbeb53b3aa4e6086ad08afb5053253d324b109ec5993ba8e740b7a46cb0890ad"
+        "009ce7b1070d76a8bb53e3096ca9b9e37102018b36903c5972f4d7df01bc1f82"
       ],
       "index.html": [
         "index.html",
@@ -239,11 +239,11 @@
       ],
       "layout.js": [
         "layout.js",
-        "8c47c56e1c9a7775115c802748eddcf7bfecb0c59c71452ecc0528b9fb1ec75a"
+        "2e4d668a9879f94719f3a950c4025138ea642d7a657b81fa25cc55ff2ef3f7c1"
       ],
       "plan.js": [
         "plan.js",
-        "a92dd239b0f6193f220d5bbdf672df93cd30cd2fb8408232bf779e4f37c4a57e"
+        "9ace38122ee85c7285c4d5022b0a488549ec87277cd83fd8512ab9ae8e075a81"
       ],
       "reader.css": [
         "reader.css",
@@ -251,7 +251,7 @@
       ],
       "reader.js": [
         "reader.js",
-        "4f521bb9a7a86c06d85b0d5d83f38866e10795d164fbf2a52ec5b2ac03b76ef7"
+        "a48f600bdef2afe20b26f0885831bb3e5d379c5fb5cb59dc5a420daedf2cd556"
       ],
       "roles.js": [
         "roles.js",
