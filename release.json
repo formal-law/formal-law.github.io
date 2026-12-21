@@ -182,8 +182,8 @@
   },
   "israel": {
     "source": "register",
-    "release": "196d174018b156ce8d2a8d451daf3d411dd94d45",
-    "reader": "97004149e4e1593bab2e3bab537cd997094d2e4b",
+    "release": "db68004b63b34e068e57fc92c1592724ed2de340",
+    "reader": "55e5e4a742d04fdc2db43611b9779a68e506012a",
     "hereby": "3866bb2d5c1700c1b3a9cddf521e088480fa4cd0",
     "tools": "1077cc0761a7937893518cefaac62f211514472b",
     "editions": "a2d6973da15815d0463f90da77a3e706636e7131",
@@ -247,7 +247,7 @@
       ],
       "hebrew.js": [
         "hebrew.js",
-        "686c4ea78db473d1014e46985e8c6ee0826988f0d338a1ef4a90b88159577b64"
+        "bb41f56c66936125a35468a03019c55199bfbcaf2d4cbf566dd168999dbb9154"
       ],
       "index.html": [
         "index.html",
@@ -267,7 +267,7 @@
       ],
       "layout.js": [
         "layout.js",
-        "d6bbbd04302b6b24230fd372873893b2b854a3135eb4767a6df1206e5d05fa4c"
+        "53a0620866f861ee24f9ab3271907af17cb02d6019798ab79959c380264cdef5"
       ],
       "measurements.js": [
         "measurements.js",
