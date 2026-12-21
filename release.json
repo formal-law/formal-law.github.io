@@ -182,10 +182,10 @@
   },
   "israel": {
     "source": "register",
-    "release": "208aefa72185aa5598a9e8e5f504b9614d844a20",
-    "reader": "d634c6a854abff5b12252bd12fed97ddf88d47ff",
+    "release": "e2d61873103ff9b28469f407e2a7646c749f51c3",
+    "reader": "6ac50f31a9fe3f92ef6801a1ad61ac0a3f4bc98d",
     "hereby": "7ecf1366ef41a5e3d7f183fb133b0302162e666d",
-    "tools": "b340bea51b117551759d6067c7ab648f1b9fc94d",
+    "tools": "ed85f47bd8aa48fcc682a10930e929c38eb2c162",
     "editions": "a2d6973da15815d0463f90da77a3e706636e7131",
     "archive": true,
     "files": {
@@ -215,7 +215,7 @@
       ],
       "distinctions.mjs": [
         "distinctions.mjs",
-        "f613e84ab6af58ab392b7c95604be924aff0c34e8e2180d775bc50d8a83f9217"
+        "196772b1c392ad4c2fc367da852d02dcaf0cb197c9d7e4f0dc2f6dcf6f4c85ce"
       ],
       "he.js": [
         "he.js",
@@ -227,7 +227,7 @@
       ],
       "hebrew.js": [
         "hebrew.js",
-        "0d7641e36d24db9d64aa45ea79f05e03a039a72ca876472c16e1a7884a9575ef"
+        "1b57b6a518a1317ba5c0622ba52e67222107a423cad5062b6a07c1784bbed47a"
       ],
       "index.html": [
         "index.html",
@@ -243,7 +243,7 @@
       ],
       "keys.mjs": [
         "keys.mjs",
-        "0c9b361528be628a4e8d9017223c672ba04eda829634a595c37c40e1e52ec633"
+        "91e1028012e8e9e9c3d1816aecce619478290c2461fc45c767ad346243452bb7"
       ],
       "layout.js": [
         "layout.js",
@@ -263,15 +263,19 @@
       ],
       "reader.js": [
         "reader.js",
-        "4410c7ed785ff1830c04df4dd84683a0cf03a1315f0631ee4ceb5b346a0160bb"
+        "59c103a7152aa274c88df7b27526311025011f7063a44bcd73df5c6d830540c7"
       ],
       "roles.js": [
         "roles.js",
-        "c6dd191341128ead2857416a4622f22c678d77f5416edbe12a7171e957fc5ad7"
+        "1542e9c65df4006759aed23a91200fea350d11284dfc4e8299b96c0707b31f3c"
+      ],
+      "scope.mjs": [
+        "scope.mjs",
+        "cd8c79b3be8df9a3af05c1db587fe4e0fc1cef15f9de49e012cef1c92a573101"
       ],
       "structure.js": [
         "structure.js",
-        "f6c520722d63527e94992cded79746386777ac7a549fd09a7f6dc42707f12666"
+        "2ec2a733404a85b2c93fcfc23afbe9af8a3c6047e16b50fd44ea4f957f737d26"
       ],
       "terms.js": [
         "terms.js",
