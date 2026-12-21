@@ -1,0 +1,46 @@
+"""Assemble a static site from explicit, hashed files in a release manifest."""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+def relative(path):
+    p = Path(path)
+    if p.is_absolute() or not p.parts or '..' in p.parts or p.as_posix() != path:
+        raise ValueError(f'Invalid release path {path}')
+    return p
+
+def assemble(manifest, sources, output):
+    if output.exists() or output.is_symlink():
+        raise ValueError('Choose a new destination')
+    with TemporaryDirectory(dir=output.parent) as work:
+        stage = Path(work)/'site'
+        stage.mkdir()
+        for route, release in manifest.items():
+            dest = stage if route == '/' else stage/relative(route)
+            base = sources[release['source']].resolve()
+            if 'index.html' not in release['files']:
+                raise ValueError(f'Missing entry point for {route}')
+            for name, (src, digest) in release['files'].items():
+                path = (base/relative(src)).resolve(strict=True)
+                if not path.is_relative_to(base):
+                    raise ValueError(f'Outside source root {src}')
+                data = path.read_bytes()
+                if sha256(data).hexdigest() != digest:
+                    raise ValueError(f'Changed artifact {src}')
+                target = dest/relative(name)
+                target.parent.mkdir(exist_ok=True, parents=True)
+                with target.open('xb') as stream:
+                    stream.write(data)
+        (stage/'.nojekyll').touch()
+        stage.rename(output)
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('manifest', type=Path)
+    parser.add_argument('destination', type=Path)
+    parser.add_argument('--source', action='append', default=[], metavar='NAME=DIR')
+    args = parser.parse_args()
+    sources = {name:Path(path) for name,path in (pair.split('=',1) for pair in args.source)}
+    assemble(json.loads(args.manifest.read_text()), sources, args.destination)

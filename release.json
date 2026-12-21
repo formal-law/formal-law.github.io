@@ -1,0 +1,183 @@
+{
+  "/": {
+    "source": "site",
+    "files": {
+      "index.html": [
+        "index.html",
+        "7ef8210ace3f9c5df9da397e486d18406cff4cecb5b09670f665dcdbd3d008c0"
+      ]
+    }
+  },
+  "examples": {
+    "source": "pages",
+    "release": "dc2fcf8bb0e29496eae96cd9815cebfefa1fa65b",
+    "files": {
+      "index.html": [
+        "index.html",
+        "da6b7ceefb627c6dd050b6582f4d35663ae653833b17ca365045c85a56a4bfa6"
+      ]
+    }
+  },
+  "israel": {
+    "source": "pages",
+    "release": "dc2fcf8bb0e29496eae96cd9815cebfefa1fa65b",
+    "files": {
+      "NotoSansHebrew-Bold.ttf": [
+        "israel/NotoSansHebrew-Bold.ttf",
+        "d3b01343f71e8a93fffb84c345a1aecbaf4694b98d0eaace916cb9eac9e6dcd3"
+      ],
+      "NotoSansHebrew-Regular.ttf": [
+        "israel/NotoSansHebrew-Regular.ttf",
+        "436900d5ad77d33e4234247f3076eaecd25b92b9bea0519514f684140e3566a7"
+      ],
+      "NotoSerifHebrew-Bold.ttf": [
+        "israel/NotoSerifHebrew-Bold.ttf",
+        "95150a28d438cba6c79393ef18ad06f39a8b53a7d457e61d8c9d585176ef36da"
+      ],
+      "NotoSerifHebrew-Regular.ttf": [
+        "israel/NotoSerifHebrew-Regular.ttf",
+        "789b7e7e3ff4d95a5e105872a385db12c50c08b60ad5b773d25a3bec86621abf"
+      ],
+      "OFL.txt": [
+        "israel/OFL.txt",
+        "ebc734c56c69d54a71b5c413909110149a7bb824f64ab8ed5af5af67fe1962ca"
+      ],
+      "index.html": [
+        "israel/index.html",
+        "9f49d8487ca1e1d4f6600d89185de73b05b8cd498ba08949a44ff679e0235247"
+      ]
+    }
+  },
+  "us": {
+    "source": "us",
+    "release": "4e28a48329f8e56c836b9148bc316dc79e361fe8",
+    "hereby": "8cc3f61986874f4cd86ca7f62bcaf33f1bba95c8",
+    "reader": "f4c898a93adea44376f647457f229a04d4dcd02b",
+    "files": {
+      "index.html": [
+        "reader/index.html",
+        "d3e8a36d5e1ebf1a339f7b9f07b62d2a3240e638df87483cb21ffbb2d34fe277"
+      ]
+    }
+  },
+  "us/guide": {
+    "source": "us",
+    "release": "4e28a48329f8e56c836b9148bc316dc79e361fe8",
+    "hereby": "8cc3f61986874f4cd86ca7f62bcaf33f1bba95c8",
+    "reader": "f4c898a93adea44376f647457f229a04d4dcd02b",
+    "files": {
+      "amendment.html": [
+        "guide/amendment.html",
+        "8f65f775853a6e3155a190ebaca586eed45ea6625e026163c2bb47dddf667390"
+      ],
+      "assembly.html": [
+        "guide/assembly.html",
+        "c779f13d7a099990bbab409904fef66ef7b85ee20b6484789363bfb80c4eedb3"
+      ],
+      "chambers.html": [
+        "guide/chambers.html",
+        "e69560f9bbdc71ebfbf186b924f70cb2e57055334ca723fec6bea49f49692f80"
+      ],
+      "civil.html": [
+        "guide/civil.html",
+        "aedad80372d61741a7888cc6fd7a451e6de65e85b5b4f85d71d480bfbf0c3573"
+      ],
+      "congress.html": [
+        "guide/congress.html",
+        "4df1383e75ced5b75286db696387be68c4175956e61b3bf05ae01813c550eaf1"
+      ],
+      "dispute.html": [
+        "guide/dispute.html",
+        "b3c36eb9d9f0796bcb98c892b7455f261d619bba539a535d5fe7993094ea5de1"
+      ],
+      "electoral.html": [
+        "guide/electoral.html",
+        "842b797768c44ae58d5620eb24456da494f02cbb0890c37f484d455abc6c5313"
+      ],
+      "eligibility.html": [
+        "guide/eligibility.html",
+        "7a827af6f29f1217003ce2b001524d6a2e0350bff2ae3ab049faafe6e5396e02"
+      ],
+      "enforcement.html": [
+        "guide/enforcement.html",
+        "579a09079692e8f8c4542cb62962e3d87384a9d9521269f79ee7643f0340ff92"
+      ],
+      "grounds.html": [
+        "guide/grounds.html",
+        "51cd587d7f62609f78b569da4ea13258559838b314f3d6259470df538144d878"
+      ],
+      "handover.html": [
+        "guide/handover.html",
+        "9c9ab60a238494b40f24563a5ba9b975123cf8702d970bcd34352d4777d9ee09"
+      ],
+      "impeachment.html": [
+        "guide/impeachment.html",
+        "f9bdb05ca957006a123f655047554134cc43edfe0162a904a794b5c28753563b"
+      ],
+      "index.html": [
+        "guide/index.html",
+        "503bd5579a45f515e5298f9bbf14fbcc069d33a33cfdeafe2688f96baf7c3d09"
+      ],
+      "legislation.html": [
+        "guide/legislation.html",
+        "9ed4350226a3374c38cf9cc75b5c6412e0dd70fe440e58a6425f5adaf0e1cec2"
+      ],
+      "limits.html": [
+        "guide/limits.html",
+        "842df65f0c85a9ac159aa40d7aa21ea961a508256c92774a495da5e88d918a5f"
+      ],
+      "offices.html": [
+        "guide/offices.html",
+        "eda4fb1ba83acc8afd5db9c1c58a23bad7037c8b507493f5bbd9e5982c20f258"
+      ],
+      "powers.html": [
+        "guide/powers.html",
+        "74e06541b8d34d454e94cb5bda9868aec80c1bd9d115e9cea92aaf91d87ef8f5"
+      ],
+      "presidency.html": [
+        "guide/presidency.html",
+        "140a0af7b23f69ef0ca2e24f29d94555c3e3f93e88c729e724e6023d06ef1535"
+      ],
+      "process.html": [
+        "guide/process.html",
+        "3f9165beebcb1af8f7838388ea825be41e753de6587e43012324dbbb44c6bedb"
+      ],
+      "prohibition.html": [
+        "guide/prohibition.html",
+        "8e30c074ab3abe5c00ca520c534ca257b93346ca319c68fc68a47ccaa72e9e0e"
+      ],
+      "removal.html": [
+        "guide/removal.html",
+        "9525a7f688741913ed4f191417570248fd3e3bcdaaf838acd492932ce9967d91"
+      ],
+      "review.html": [
+        "guide/review.html",
+        "246981825df02907034c688746cce9ccddf47ba7179a134d44202a0cad5a7e8b"
+      ],
+      "service.html": [
+        "guide/service.html",
+        "97af629360b0bd922d0cfe827d2dcf255c75c927683af6dc73febb62fd98f8cc"
+      ],
+      "states.html": [
+        "guide/states.html",
+        "bff8e59778024166b00cecd38d5e3f2d7b0f0607ee248990cbb5af3f58df72b0"
+      ],
+      "supremacy.html": [
+        "guide/supremacy.html",
+        "4671c1bc49270c2fee760abf5340ecc81520e9e38c1bc2cd5a535585d6ddbf25"
+      ],
+      "treason.html": [
+        "guide/treason.html",
+        "d462a00e2d2e964f310c31716cad2198f4bee5fa3024a5209e1f4326f87ccb1c"
+      ],
+      "union.html": [
+        "guide/union.html",
+        "3783663c0b9a343195aa265d1e4ddb89a38d181d28eb2da616e231e3c5d29100"
+      ],
+      "voting.html": [
+        "guide/voting.html",
+        "966ad062b0fbc064fbabb46f4d49b71b1973386ba7d89cb32808ae16a72dc770"
+      ]
+    }
+  }
+}
