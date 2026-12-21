@@ -9,3 +9,5 @@ python3 -B assemble.py release.json output --source site=. --source pages=../dis
 ```
 
 Serve only the assembled output. Keep old manifests and matching artifacts to reproduce a previous release. Root queries and fragments continue to open the example reader. An old domain needs a separate compatibility route under its owner's control.
+
+With Playwright and Chromium installed, run `node browser.cjs SITE_ROOT` against the served output. Include a trailing slash. Set `CHROMIUM` for an alternate browser executable. The smoke test checks navigation, mobile width, deep links and page errors.
