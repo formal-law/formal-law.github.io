@@ -183,9 +183,9 @@
   },
   "israel": {
     "source": "register",
-    "release": "2533e7fe83144ad57b3051454ace88f7f05a9af7",
-    "reader": "939c970ace84a713c8cedca97af627e206e66930",
-    "hereby": "52e112ad3bbdd75f83d05c50e9d06cdf25d6e6b7",
+    "release": "bd6b1d5487b07494c68dfbb0b27a9169a9b80b3e",
+    "reader": "6235b2c14c4888a0ab59df490a0971114d275354",
+    "hereby": "e9b962a6ef989b2eabb3de16cac55f7f3bdf89b8",
     "tools": "e547fb66d3f831c0053929778acbaaa048fa953b",
     "editions": "a2d6973da15815d0463f90da77a3e706636e7131",
     "archive": true,
@@ -240,7 +240,7 @@
       ],
       "he.js": [
         "he.js",
-        "10ff511aa586b5a7c66f06ce3894b26d5489a63c725ef9cbd1f7edcebcf2296a"
+        "2188f4da1ef55e4807d77651055629e799866250d524ea91d1589c8370b4e440"
       ],
       "hebrew-terms.js": [
         "hebrew-terms.js",
@@ -248,7 +248,7 @@
       ],
       "hebrew.js": [
         "hebrew.js",
-        "435e11205584328764b66665af46813fd3aa623ee89c71417251c4ffa6a54b22"
+        "808bc60f5644e5b5168f7ea493da5c991fa02b735a4314a051bb70e4a51bae57"
       ],
       "index.html": [
         "index.html",
@@ -304,7 +304,7 @@
       ],
       "terms.js": [
         "terms.js",
-        "296970d08c86515693bba9b582812b6817471fa9b278a7f4f0c0bfe210fd9a7c"
+        "58a1bd5c0aa63de81ed8adf84d968e36cb4142f52eec9e2480d30464904aa5a6"
       ],
       "verbs.js": [
         "verbs.js",
@@ -312,7 +312,7 @@
       ],
       "vocabulary.js": [
         "vocabulary.js",
-        "575066b1b27705c054e236181d14126a489346382c53b4ef18e52e5b1a16f34f"
+        "4cf41d03e56594cd2eb870182824ac819795c1df624a57dc80e021b7009d46fd"
       ]
     }
   }
