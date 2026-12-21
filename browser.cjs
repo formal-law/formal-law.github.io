@@ -14,7 +14,7 @@ async function check(browser, root) {
   await page.setViewportSize({width: 375, height: 780});
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.setViewportSize({width: 1280, height: 850});
-  for (const suffix of ["israel/?lang=en", "us/", "us/guide/#handover", "?lang=en#responses"]) {
+  for (const suffix of ["israel/#lost", "israel/archive/?lang=en", "us/", "us/guide/#handover", "?lang=en#responses"]) {
     await page.goto(root + suffix, {waitUntil: "networkidle"});
     if (suffix.startsWith("?")) assert.equal(page.url(), root + "examples/" + suffix);
     assert((await page.locator("body").innerText()).length > 100);

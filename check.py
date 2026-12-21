@@ -1,5 +1,6 @@
 """Exercise a route update, rollback and rejection of changed artifacts."""
 from hashlib import sha256
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from assemble import assemble
@@ -31,4 +32,25 @@ with TemporaryDirectory() as tmp:
     else:
         raise AssertionError('Changed artifact accepted')
     assert not (root/'broken').exists()
+    # The pinned catalogue must also protect the independently loaded editions.
+    payload = b'edition'
+    digest = sha256(payload).hexdigest()
+    blob = root/'data'/(digest+'.gz')
+    blob.parent.mkdir()
+    blob.write_bytes(payload)
+    index = json.dumps(dict(pin='A',books=[dict(editions=[dict(file=digest)])])).encode()
+    (root/'catalogue').write_bytes(index)
+    register = route('reading')
+    register['editions'] = 'A'
+    register['files']['index.json'] = ['catalogue',sha256(index).hexdigest()]
+    assemble({'register':register},inputs,root/'valid')
+    assert (root/'valid/register/data'/blob.name).read_bytes() == payload
+    blob.write_bytes(b'unlisted revision')
+    try:
+        assemble({'register':register},inputs,root/'mismatch')
+    except ValueError as e:
+        assert 'Changed artifact' in str(e)
+    else:
+        raise AssertionError('Changed edition accepted')
+    assert not (root/'mismatch').exists()
 print('Independent route update, rollback and rejection of a changed artifact passed.')

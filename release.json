@@ -4,7 +4,7 @@
     "files": {
       "index.html": [
         "index.html",
-        "7ef8210ace3f9c5df9da397e486d18406cff4cecb5b09670f665dcdbd3d008c0"
+        "53fc68c7be0dc00d463ff4db2e9e37adecfba6635b34116be3863ca7dceb903a"
       ]
     }
   },
@@ -15,36 +15,6 @@
       "index.html": [
         "index.html",
         "da6b7ceefb627c6dd050b6582f4d35663ae653833b17ca365045c85a56a4bfa6"
-      ]
-    }
-  },
-  "israel": {
-    "source": "pages",
-    "release": "dc2fcf8bb0e29496eae96cd9815cebfefa1fa65b",
-    "files": {
-      "NotoSansHebrew-Bold.ttf": [
-        "israel/NotoSansHebrew-Bold.ttf",
-        "d3b01343f71e8a93fffb84c345a1aecbaf4694b98d0eaace916cb9eac9e6dcd3"
-      ],
-      "NotoSansHebrew-Regular.ttf": [
-        "israel/NotoSansHebrew-Regular.ttf",
-        "436900d5ad77d33e4234247f3076eaecd25b92b9bea0519514f684140e3566a7"
-      ],
-      "NotoSerifHebrew-Bold.ttf": [
-        "israel/NotoSerifHebrew-Bold.ttf",
-        "95150a28d438cba6c79393ef18ad06f39a8b53a7d457e61d8c9d585176ef36da"
-      ],
-      "NotoSerifHebrew-Regular.ttf": [
-        "israel/NotoSerifHebrew-Regular.ttf",
-        "789b7e7e3ff4d95a5e105872a385db12c50c08b60ad5b773d25a3bec86621abf"
-      ],
-      "OFL.txt": [
-        "israel/OFL.txt",
-        "ebc734c56c69d54a71b5c413909110149a7bb824f64ab8ed5af5af67fe1962ca"
-      ],
-      "index.html": [
-        "israel/index.html",
-        "9f49d8487ca1e1d4f6600d89185de73b05b8cd498ba08949a44ff679e0235247"
       ]
     }
   },
@@ -177,6 +147,91 @@
       "voting.html": [
         "guide/voting.html",
         "966ad062b0fbc064fbabb46f4d49b71b1973386ba7d89cb32808ae16a72dc770"
+      ]
+    }
+  },
+  "israel/archive": {
+    "source": "pages",
+    "release": "dc2fcf8bb0e29496eae96cd9815cebfefa1fa65b",
+    "files": {
+      "NotoSansHebrew-Bold.ttf": [
+        "israel/NotoSansHebrew-Bold.ttf",
+        "d3b01343f71e8a93fffb84c345a1aecbaf4694b98d0eaace916cb9eac9e6dcd3"
+      ],
+      "NotoSansHebrew-Regular.ttf": [
+        "israel/NotoSansHebrew-Regular.ttf",
+        "436900d5ad77d33e4234247f3076eaecd25b92b9bea0519514f684140e3566a7"
+      ],
+      "NotoSerifHebrew-Bold.ttf": [
+        "israel/NotoSerifHebrew-Bold.ttf",
+        "95150a28d438cba6c79393ef18ad06f39a8b53a7d457e61d8c9d585176ef36da"
+      ],
+      "NotoSerifHebrew-Regular.ttf": [
+        "israel/NotoSerifHebrew-Regular.ttf",
+        "789b7e7e3ff4d95a5e105872a385db12c50c08b60ad5b773d25a3bec86621abf"
+      ],
+      "OFL.txt": [
+        "israel/OFL.txt",
+        "ebc734c56c69d54a71b5c413909110149a7bb824f64ab8ed5af5af67fe1962ca"
+      ],
+      "index.html": [
+        "israel/index.html",
+        "9f49d8487ca1e1d4f6600d89185de73b05b8cd498ba08949a44ff679e0235247"
+      ]
+    }
+  },
+  "israel": {
+    "source": "register",
+    "release": "dc23c2ffafe4342996e22dc84519797e4eab0086",
+    "reader": "2e7ffd2a2a6a822def3733be4e342afdbeb52392",
+    "hereby": "7ecf1366ef41a5e3d7f183fb133b0302162e666d",
+    "tools": "c31972a85ae0d267c5a59df11e905d9a22b67323",
+    "editions": "a2d6973da15815d0463f90da77a3e706636e7131",
+    "archive": true,
+    "files": {
+      "NotoSansHebrew-Bold.ttf": [
+        "NotoSansHebrew-Bold.ttf",
+        "d3b01343f71e8a93fffb84c345a1aecbaf4694b98d0eaace916cb9eac9e6dcd3"
+      ],
+      "NotoSansHebrew-Regular.ttf": [
+        "NotoSansHebrew-Regular.ttf",
+        "436900d5ad77d33e4234247f3076eaecd25b92b9bea0519514f684140e3566a7"
+      ],
+      "NotoSerifHebrew-Bold.ttf": [
+        "NotoSerifHebrew-Bold.ttf",
+        "95150a28d438cba6c79393ef18ad06f39a8b53a7d457e61d8c9d585176ef36da"
+      ],
+      "NotoSerifHebrew-Regular.ttf": [
+        "NotoSerifHebrew-Regular.ttf",
+        "789b7e7e3ff4d95a5e105872a385db12c50c08b60ad5b773d25a3bec86621abf"
+      ],
+      "OFL.txt": [
+        "OFL.txt",
+        "ebc734c56c69d54a71b5c413909110149a7bb824f64ab8ed5af5af67fe1962ca"
+      ],
+      "he.js": [
+        "he.js",
+        "df16eecc3eb2a2c1e5af0a9c6ee4a46303dc385a6ab4bb11b7ae57684b60dfcb"
+      ],
+      "index.html": [
+        "index.html",
+        "fa3b4c08bc366828d9b5cdb6ab6272f6d9e920f35c0f3d888b3d6b47491687a9"
+      ],
+      "index.json": [
+        "index.json",
+        "898ccad6ca6ea9fa50f786994ce52d61782979b520118490cb153ccef32ba346"
+      ],
+      "reader.css": [
+        "reader.css",
+        "48fc526561d2d8b2a65ea05367ef27bf9619c789137faeefe2242c55ea56921a"
+      ],
+      "reader.js": [
+        "reader.js",
+        "218f2f32f08c44b17456b6c70dd3f8181040c450a746c7a0c2792451fe8a9972"
+      ],
+      "structure.js": [
+        "structure.js",
+        "4dc8073a796db6b70a72d4feea2ba7a2a2904d1aaa77ab92daeeff09cbf415a0"
       ]
     }
   }

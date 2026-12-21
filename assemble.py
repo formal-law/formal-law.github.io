@@ -2,6 +2,7 @@
 import argparse
 from hashlib import sha256
 import json
+import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -22,7 +23,7 @@ def assemble(manifest, sources, output):
             base = sources[release['source']].resolve()
             if 'index.html' not in release['files']:
                 raise ValueError(f'Missing entry point for {route}')
-            for name, (src, digest) in release['files'].items():
+            def install(name, src, digest):
                 path = (base/relative(src)).resolve(strict=True)
                 if not path.is_relative_to(base):
                     raise ValueError(f'Outside source root {src}')
@@ -30,9 +31,25 @@ def assemble(manifest, sources, output):
                 if sha256(data).hexdigest() != digest:
                     raise ValueError(f'Changed artifact {src}')
                 target = dest/relative(name)
+                if name=='index.html' and release.get('archive'):
+                    data=data.replace(b'<meta charset="utf-8">', b'<meta charset="utf-8"><meta name="archive">', 1)
                 target.parent.mkdir(exist_ok=True, parents=True)
                 with target.open('xb') as stream:
                     stream.write(data)
+            for name, (src, digest) in release['files'].items():
+                install(name, src, digest)
+            # Only allow content-addressed edition files from the pinned index.
+            if release.get('editions'):
+                index = json.loads((dest/'index.json').read_bytes())
+                if index['pin'] != release['editions']:
+                    raise ValueError('Wrong register revision')
+                for book in index['books']:
+                    for edition in book['editions']:
+                        digest=edition['file']
+                        if not re.fullmatch('[a-f0-9]{64}',digest):
+                            raise ValueError('Invalid edition hash')
+                        path=f'data/{digest}.gz'
+                        install(path,path,digest)
         (stage/'.nojekyll').touch()
         stage.rename(output)
 
