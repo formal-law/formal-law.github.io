@@ -182,8 +182,8 @@
   },
   "israel": {
     "source": "register",
-    "release": "db68004b63b34e068e57fc92c1592724ed2de340",
-    "reader": "55e5e4a742d04fdc2db43611b9779a68e506012a",
+    "release": "aa5cbe6be8ca82cd0f58ed8d88ff8ac39dd43176",
+    "reader": "4fc0db190e3b7eed43efd3dcb3922358d3a1356d",
     "hereby": "3866bb2d5c1700c1b3a9cddf521e088480fa4cd0",
     "tools": "1077cc0761a7937893518cefaac62f211514472b",
     "editions": "a2d6973da15815d0463f90da77a3e706636e7131",
@@ -211,11 +211,11 @@
       ],
       "annotations.js": [
         "annotations.js",
-        "50d07ff9e33e31773cef93f3893588fd2566a1c2c7ac28df7ae61ba8d028d6fe"
+        "98f1fff623668a2d75b74db4813dca1bf9308a1a3951202028260b871ffd6d79"
       ],
       "arguments.js": [
         "arguments.js",
-        "8fcd718198dce47cb3747ecce023efadf5c82582bca12f522be112ffb3dd7e87"
+        "1b68928098e4dbca860e05f6d48d63980530f589336fb91a48555451c7029569"
       ],
       "assertions.js": [
         "assertions.js",
@@ -239,7 +239,7 @@
       ],
       "he.js": [
         "he.js",
-        "cf9c1632470eea039d064c5b64df892db76242826a342a58fbbc363cd1c38d86"
+        "10ff511aa586b5a7c66f06ce3894b26d5489a63c725ef9cbd1f7edcebcf2296a"
       ],
       "hebrew-terms.js": [
         "hebrew-terms.js",
@@ -247,7 +247,7 @@
       ],
       "hebrew.js": [
         "hebrew.js",
-        "bb41f56c66936125a35468a03019c55199bfbcaf2d4cbf566dd168999dbb9154"
+        "435e11205584328764b66665af46813fd3aa623ee89c71417251c4ffa6a54b22"
       ],
       "index.html": [
         "index.html",
@@ -271,7 +271,7 @@
       ],
       "measurements.js": [
         "measurements.js",
-        "1e08c222f0858d51abbdf572abad972f0c571720c8ec69d8602bb510e6061a40"
+        "f2c1cc925e3ccbb5d276528f9a051938fc615b035438a7564974b1da1bf524af"
       ],
       "plan.js": [
         "plan.js",
@@ -279,11 +279,11 @@
       ],
       "reader.css": [
         "reader.css",
-        "8a1df999e7ce15f5a3863cf0c9e175c5bbef7f9598ebb6d48836749ed0f373f0"
+        "e2f522688c5e522ed75377caadfadb1677c5a9e725667f824cb2bef9269b9a1d"
       ],
       "reader.js": [
         "reader.js",
-        "5b95c545969a5c01df95f2d639021648e9e41e11334f3bcf208cc291b2e8955f"
+        "9c5188afcbefa723210a09b979297ec57784d5439351b32f3008d667eb869cd1"
       ],
       "roles.js": [
         "roles.js",
@@ -295,7 +295,7 @@
       ],
       "structure.js": [
         "structure.js",
-        "4e9d6d537a64ec6983f4ad5e01696710b4653fbb28e1eb8f012ab4673522a8c5"
+        "94b6ef688da91ee1d07df15afd0fe9e0307b47c4d00bc0b6ff6e5406cff6b9f1"
       ],
       "terms.js": [
         "terms.js",
