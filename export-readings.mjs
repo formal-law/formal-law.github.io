@@ -144,7 +144,7 @@ function compose(doc) {
         ? phrase.parts.map(p => typeof p === 'string' ? p : p.text).join(phrase.separator)
         : lex.statement(rule.name)?.positive ?? lex.term(rule.name);
       const body = [title ? ['div',['strong', heading]] : ['strong', heading]];
-      if (result.coverage) body.push(guard(result.coverage), 'בתחום זה');
+      if (result.coverage) body.push(guard(result.coverage), title ? 'בתחום זה – ' : 'בתחום זה');
       if (result.groups) {
         const {lead, items, headings} = result.groups;
         body.push(title ? '' : phrase ? ' ' : ' – ', ...parts(lead), ':');

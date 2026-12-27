@@ -66,12 +66,12 @@
     "book": {
       "repository": "formal-law/lawbook-israel",
       "revision": "f65345ff6de5b8cfde4283985789f1cadabbddba",
-      "readings": "8b40695b2168defc7f70c2e1b7638baa858b0390dd0f854930320fbba2896d00"
+      "readings": "bdecc3022b77757dafb84ef131751bb8d30bae18943032c311a75eeecadf4b32"
     },
     "renderer": {
       "hereby": "41b7ee3a8e0fb9aabb7ae875c2717729814eaa36",
-      "reader": "6f34fae83e58028bf497eef4f85739dda6e0a4a5",
-      "israel": "955325773ed477718bedba376b1123c1f2538888",
+      "reader": "a0e5f3d7266fb9d68504f05e92856e23b8ffc77d",
+      "israel": "ac6c4feeee27b992b800bbfc457a11c6c43e0c5b",
       "lawbook-tools": "e547fb66d3f831c0053929778acbaaa048fa953b"
     },
     "publicPath": "israel",
