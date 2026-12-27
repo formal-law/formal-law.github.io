@@ -7,7 +7,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createGzip, gunzipSync } from 'node:zlib';
 import { pipeline } from 'node:stream/promises';
-import { codeLines } from './book.mjs';
+import { codeLines, sections } from './book.mjs';
 
 const [register, output] = process.argv.slice(2);
 if (!output) throw Error('Usage: node export-readings.mjs REGISTER readings.jsonl.gz');
@@ -57,6 +57,18 @@ function parts(fragment) {
 }
 
 function compose(doc) {
+  // The register preserves printed appendix numbers. The site's anchors use
+  // document order. Require a unique title match before connecting the two.
+  const rows = sections(doc.text);
+  const references = new Map();
+  for (const {id, title} of doc.sections) {
+    if (id === '0') references.set(id, 'intro');
+    else if (/^\d/u.test(id)) references.set(id, id.replace('[2]', '~2'));
+    else {
+      const matches = rows.filter(row => row.id.startsWith('a') && row.title === title);
+      if (matches.length === 1) references.set(id, matches[0].id);
+    }
+  }
   const lex = lexicon(doc, vocabularyFor(doc), cardinality);
   const lines = new Map();
   for (const row of codeLines(doc.source)) if (row.name) lines.set(row.name, row.line);
@@ -73,8 +85,10 @@ function compose(doc) {
   return doc.relations.map((rule, i) => {
     assert.equal(rule.line, lines.get(rule.name));
     const row = {line: rule.line, name: rule.name};
-    const cite = j => rule.clauses[j].sections.filter(id => /^\d/.test(id) && id !== '0')
-      .map(id => ['section', id.replace('[2]', '~2')]);
+    const cite = j => rule.clauses[j].sections.map(id => {
+      assert(references.has(id), 'Unresolved citation in ' + doc.id + ' at ' + rule.line);
+      return ['section', references.get(id)];
+    });
     const add = (kind, body) => {
       counts[kind]++;
       return {...row, kind, body};
@@ -116,9 +130,15 @@ function compose(doc) {
         const {lead, items, headings} = result.groups;
         body.push(phrase ? ' ' : ' – ', ...parts(lead), ':');
         if (headings) {
-          const head = ['tr', ...headings.map(label => ['th', label]), ['th', 'מקור']];
+          const first = rule.clauses[0].sections;
+          const shared = rule.clauses.every(c => c.sections.length === first.length &&
+            c.sections.every((id, j) => id === first[j]));
+          const head = ['tr', ...headings.map(label => ['th', label])];
+          if (shared) body.push(...cite(0));
+          else head.push(['th', 'מקור']);
           const rows = items.map(({cells, condition}, j) => {
-            const row = ['tr', ...cells.map(cell => ['td', ...parts(cell)]), ['td', ...cite(j)]];
+            const row = ['tr', ...cells.map(cell => ['td', ...parts(cell)])];
+            if (!shared) row.push(['td', ...cite(j)]);
             const group = ['tbody', row];
             if (condition) group.push(['tr', ['td', 'תנאי נוסף לשורה זו – ', ...parts(condition)]]);
             return group;

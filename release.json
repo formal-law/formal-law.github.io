@@ -8,11 +8,11 @@
       ],
       "reader.css": [
         "reader.css",
-        "2fc0b65c4dd15815d503bca2ab183706f0e9949dbd1ddcf689b0927984083c9e"
+        "3c1ab91ccf82d872dd89b98e56ca5d43794311c28a2c58f39fe99cb266eb2b13"
       ],
       "reader.mjs": [
         "reader.mjs",
-        "5919c670bba0d4c3e898eab02083f7a0e6b08cb7bffa6bda770a3307daaed9ee"
+        "3ccc39c20e7ddd42d25e6951fd8c969c253e76fdaff56b19b51c129e96352a3a"
       ],
       "strings.mjs": [
         "strings.mjs",
@@ -24,7 +24,7 @@
       ],
       "render.mjs": [
         "render.mjs",
-        "1022fc2d828d2fdf8c329e30ab06bf3e30ba3dbfb5e43a9a244205970e0c8b8d"
+        "7cdfe15246e8e7ad5527d40b1c9aa9df6d7a5172810ef96d1b2d935d3754e90e"
       ],
       "query.mjs": [
         "query.mjs",
@@ -66,7 +66,7 @@
     "book": {
       "repository": "formal-law/lawbook-israel",
       "revision": "f65345ff6de5b8cfde4283985789f1cadabbddba",
-      "readings": "d523c6516952ea40f1ff636b95f4899c3fe6bedf83b8409d6ee9f7a20279a92c"
+      "readings": "838550948bf5583602ae7dc3c974c5fb3e1e1cb157be5f5b15700fc7c71a0efe"
     },
     "renderer": {
       "hereby": "41b7ee3a8e0fb9aabb7ae875c2717729814eaa36",

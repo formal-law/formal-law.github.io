@@ -2,7 +2,7 @@
 
 The public site opens the Israeli lawbook in Hebrew. **EN** changes the controls. Press **/** to find a title or use **Contents** for the open law. A section heading links to the section. Each paragraph and code line has a copyable link. The source link goes to the same revision in GitHub.
 
-**Rules in words** presents the definitions in Hebrew using the [Hebrew renderer](https://github.com/formal-law/reader/tree/main/register) and the [Israeli register’s vocabulary](https://github.com/formal-law/israel/tree/main/reader). Follow a term to its definition or input, a section number to the law, or a code line to inspect the rule. Some rules require the explicit form to show all their conditions. Each reading has a copyable link.
+**Rules in words** presents the definitions in Hebrew using the [Hebrew renderer](https://github.com/formal-law/reader/tree/main/register) and the [Israeli register’s vocabulary](https://github.com/formal-law/israel/tree/main/reader). Follow a term to its definition or input, a section number or appendix heading to the law, or a code line to inspect the rule. Some rules require the explicit form to show all their conditions. Each reading has a copyable link.
 
 **Code** opens the law’s Hereby source. Follow a call to its declaration, click a declaration to find calls, or follow a numbered citation back to the text. The book icon beside a definition opens its Hebrew reading. The code icon beside a section finds clauses naming that section. If a number occurs twice, the reader leaves the citation unlinked.
 

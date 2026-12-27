@@ -185,9 +185,10 @@ function focusRoute(route) {
   $('missing')?.remove();
   const target = mode === 'text' ? route.section : route.part;
   // Switching views at a deep link keeps the same definition in focus.
-  const current = mode === 'code' && target
-    ? lines.slice(0, target).findLast(row => row.kind === 'rule' || row.kind === 'input') : null;
-  $('readingTab').href = address(law.id, 'reading', current?.kind === 'rule' ? current.line : null);
+  const current = mode === 'code' && target ? lines[target - 1] : null;
+  // An input declaration may occur between clauses of the same rule.
+  const rule = current?.rule && lines.find(row => row.kind === 'rule' && row.name === current.rule);
+  $('readingTab').href = address(law.id, 'reading', rule?.line);
   $('codeTab').href = address(law.id, 'code', mode === 'reading' ? target : null);
   active = target ? $(address(law.id, route.section, route.part).slice(1)) : null;
   if (active) {

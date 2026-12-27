@@ -229,7 +229,7 @@ dialog::backdrop,.shade{background:#11293566}
 /* Planned lists carry their own hierarchical numbers, including when copied. */
 .wording.planned ol{list-style:none;padding-inline-start:1rem}
 .schedule{overflow:auto;margin-top:.8rem}
-.schedule table{border-collapse:collapse;min-width:100%;font-size:.93em}
+.schedule table{border-collapse:collapse;min-width:100%;font-size:.93em;overflow-wrap:normal}
 .schedule :is(th,td){padding:.42rem .65rem;text-align:start;vertical-align:top;border:1px solid var(--rule)}
 .schedule th{background:var(--side);font:700 .94rem UI,Arial,sans-serif}
 .schedule tr+tr td{color:var(--muted)}

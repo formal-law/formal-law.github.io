@@ -139,15 +139,18 @@ export function renderCode(article, law, source, rows, t) {
 // so an exported phrase can never supply HTML or an external link.
 export function renderReadings(article, law, rules, rows, t) {
   const definitions = new Set(rules.map(r => r.line));
-  const sections = new Set(rows.map(r => r.id));
+  const sections = new Map(rows.map(r => [r.id, r]));
   function render(part) {
     if (typeof part === 'string') return part;
     const [tag, ...children] = part;
     if (tag === 'section') {
       const [id] = children;
-      if (!sections.has(id) || sections.has(id + '~2')) return '';
-      const section = label(link(address(law.id, id), '', 'sectionRef'), t('sectionLink'));
-      section.append('§ ', el('bdi', '', id.split('~')[0]));
+      const row = sections.get(id);
+      if (!row) throw Error('Missing reading reference');
+      const section = sections.has(id + '~2') ? el('span', 'sectionRef')
+        : label(link(address(law.id, id), '', 'sectionRef'), t('sectionLink'));
+      if (row.number) section.append('§ ', el('bdi', '', row.number));
+      else section.textContent = row.title || t('intro');
       return section;
     }
     if (tag === 'a') {
