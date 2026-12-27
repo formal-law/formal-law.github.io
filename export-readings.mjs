@@ -23,7 +23,12 @@ const {planner} = await load('planner.mjs');
 const {layout} = await load('planned.js');
 const {readingIndex} = await load('reading.mjs');
 
-const counts = {planned: 0, natural: 0, explicit: 0};
+const counts = {planned: 0, structured: 0, explicit: 0};
+// Structural success alone says nothing about the remaining identifiers.
+// Count the actual calls emitted by the register, excluding the planner
+// and explicit printer, which use different representations.
+const vocabulary = {headings: 0, phrasedHeadings: 0, calls: 0, identifierCalls: 0,
+  readingsWithIdentifiers: 0};
 const entities = {amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'"};
 
 // Consume the register's limited markup. Keep only the typographic structure
@@ -37,7 +42,7 @@ function parts(fragment) {
       parent.push(token.replace(/&(amp|lt|gt|quot|#39);/g, (_, key) => entities[key]));
       continue;
     }
-    const [,end,tag] = /^<(\/?)(span|a|bdi|strong|ol|li|div)\b/u.exec(token) ?? [];
+    const [,end,tag] = /^<(\/?)(span|a|bdi|strong|ol|li|div|small)\b/u.exec(token) ?? [];
     if (!tag) throw Error('Unknown register markup ' + token);
     if (end) {
       const [open, ...content] = stack.pop();
@@ -119,19 +124,30 @@ function compose(doc) {
       }
     }
 
-    const result = definition(rule, lex, call, undefined, {tables: true, conclusions: true});
+    const origins = [];
+    const result = definition(rule, lex, (node, env, origin) => {
+      origins.push(origin.wording.kind);
+      return call(node);
+    }, undefined, {tables: true, conclusions: true});
     const guard = text => ['div', 'תחום ההגדרה – ', ...parts(text),
       '. מחוץ לתחום זה התשובה תלויה בקביעה חיצונית לגבי הצירוף הנבדק.'];
     if (result) {
       const phrase = result.conclusion;
+      vocabulary.headings++;
+      if (phrase || lex.statement(rule.name)) vocabulary.phrasedHeadings++;
+      vocabulary.calls += origins.length;
+      const raw = origins.filter(kind => kind === 'identifier').length;
+      vocabulary.identifierCalls += raw;
+      if (raw) vocabulary.readingsWithIdentifiers++;
+      const title = !phrase && !lex.statement(rule.name);
       const heading = phrase
         ? phrase.parts.map(p => typeof p === 'string' ? p : p.text).join(phrase.separator)
-        : lex.statement(rule.name)?.positive ?? '״' + lex.term(rule.name) + '״';
-      const body = [['strong', heading]];
+        : lex.statement(rule.name)?.positive ?? lex.term(rule.name);
+      const body = [title ? ['div',['strong', heading]] : ['strong', heading]];
       if (result.coverage) body.push(guard(result.coverage), 'בתחום זה');
       if (result.groups) {
         const {lead, items, headings} = result.groups;
-        body.push(phrase ? ' ' : ' – ', ...parts(lead), ':');
+        body.push(title ? '' : phrase ? ' ' : ' – ', ...parts(lead), ':');
         if (headings) {
           const first = rule.clauses[0].sections;
           const shared = rule.clauses.every(c => c.sections.length === first.length &&
@@ -151,11 +167,15 @@ function compose(doc) {
           body.push(['ol', ...items.map((item, j) => ['li', ...parts(item), ...cite(j)])]);
         }
       } else {
-        const text = result.text;
+        // A nominal title is a topic. Introduce a complete sentence
+        // beneath it instead of leaving a free-standing “if” clause.
+        const text = title && !result.coverage
+          ? result.text.replace(/^(לעניין .*?, )?אם /u, '$1הכלל מתקיים אם ')
+          : result.text;
         const joined = (phrase || lex.statement(rule.name)) && !result.coverage && text.startsWith('אם ');
-        body.push(joined ? ' ' : ' – ', ...parts(text), text.endsWith('</ol>') ? '' : '.', ...cite(0));
+        body.push(title ? '' : joined ? ' ' : ' – ', ...parts(text), text.endsWith('</ol>') ? '' : '.', ...cite(0));
       }
-      return add('natural', body);
+      return add('structured', body);
     }
 
     // For unsupported frames keep the complete binding and expression tree.
@@ -189,3 +209,4 @@ async function* readings() {
 }
 await pipeline(readings(), createGzip(), createWriteStream(output, {flags:'wx'}));
 console.log(counts);
+console.log('Vocabulary in structured readings', vocabulary);

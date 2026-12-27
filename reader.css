@@ -234,6 +234,8 @@ dialog::backdrop,.shade{background:#11293566}
 .schedule th{background:var(--side);font:700 .94rem UI,Arial,sans-serif}
 .schedule tr+tr td{color:var(--muted)}
 .wording strong{font-weight:400}
+.wording small{font:normal .84em/1.6 UI,Arial,sans-serif;color:var(--muted)}
+.wording>div:first-child:has(>strong:only-child){margin-bottom:.3rem}
 .wording>strong:first-child,.wording>div>strong:first-child{color:var(--navy);font-weight:700}
 .term{color:inherit;text-decoration:underline dotted #91b0a9;text-underline-offset:.26em}
 .term:hover{color:var(--teal);text-decoration:underline}

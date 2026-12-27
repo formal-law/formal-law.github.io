@@ -74,13 +74,13 @@ function checkRules(code, readings, ids, library = []) {
     const [tag, ...children] = token;
     if (tag === 'section') return assert(ids.has(children[0]));
     if (tag === 'a') assert(declarations.has(children.shift()));
-    else assert(['div', 'strong', 'bdi', 'ol', 'li', 'table', 'thead', 'tbody', 'tr', 'th', 'td'].includes(tag));
+    else assert(['div', 'small', 'strong', 'bdi', 'ol', 'li', 'table', 'thead', 'tbody', 'tr', 'th', 'td'].includes(tag));
     children.forEach(check);
   }
   for (const [i, reading] of readings.entries()) {
     assert.equal(reading.line, rules[i].line);
     assert.equal(reading.name, rules[i].name);
-    assert(['planned', 'natural', 'explicit'].includes(reading.kind));
+    assert(['planned', 'structured', 'explicit'].includes(reading.kind));
     assert(reading.body.length);
     reading.body.forEach(check);
   }

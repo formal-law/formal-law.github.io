@@ -70,6 +70,8 @@ jobs:
           lake build law
       - name: Verify publication history and render the Hebrew rules
         run: |
+          node reader/register/check-prose.mjs
+          node reader/register/check-time.mjs
           (cd israel && python3 -B tools/publish.py "$RUNNER_TEMP/register")
           node israel/check-conventions.mjs "$RUNNER_TEMP/register"
           node export-readings.mjs "$RUNNER_TEMP/register" "$RUNNER_TEMP/readings.jsonl.gz"

@@ -48,6 +48,13 @@ Select **GitHub Actions** as the Pages source. The Pages workflow builds on push
 
 The publisher checks the journal against the Git history before running Hereby. The exporter uses the latest edition of each law, the checked planner where its annotations apply, and the register’s Hebrew grammar and explicit printer. It emits display nodes and local references. Assembly checks the revision, the uncompressed readings digest and each law’s code against `lawbook-israel`. The site loads text, readings and code in separate content-addressed files. Opening a law only needs its text. No generated readings or register files belong in Git.
 
+The export distinguishes the checked sentence planner, structured Hebrew
+and the explicit printer. Its vocabulary report counts phrased headings
+and identifier calls within structured readings. These counts help locate
+gaps. They do not measure fluency. A term followed by smaller text keeps
+the participants in declaration order. Select the term to inspect its
+definition or input. Inferred grammatical roles can be wrong.
+
 For a new edition, update `book.revision` and the matching `renderer` commits, regenerate the readings and review them. Set `book.readings` to the SHA-256 from `gzip -dc "$work/readings.jsonl.gz" | sha256sum` before assembly.
 
 The release manifest also pins the browser assets. After editing those files, review the root file list and refresh its digests from this directory.

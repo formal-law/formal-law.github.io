@@ -175,7 +175,7 @@ export function renderReadings(article, law, rules, rows, t) {
       wrapper.append(table);
       return wrapper;
     }
-    if (!['strong', 'bdi', 'ol', 'li', 'div', 'thead', 'tbody', 'tr', 'th', 'td'].includes(tag)) throw Error('Invalid reading');
+    if (!['strong', 'bdi', 'ol', 'li', 'div', 'small', 'thead', 'tbody', 'tr', 'th', 'td'].includes(tag)) throw Error('Invalid reading');
     const node = el(tag);
     node.append(...children.map(render));
     return node;
