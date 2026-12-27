@@ -14,6 +14,15 @@ def relative(path):
         raise ValueError(f'Invalid release path {path}')
     return p
 
+def public_routes(manifest):
+    """Keep the private rehearsal's historical register out of the public URL."""
+    reader = manifest['/']
+    if 'publicPath' not in reader:
+        return {'/': reader}
+    root = dict(source=reader['source'], files={'index.html': reader['gateway']})
+    return {'/': root, relative(reader['publicPath']).as_posix(): reader}
+
+
 def assemble(manifest, sources, output):
     if output.exists() or output.is_symlink():
         raise ValueError('Choose a new destination')
@@ -73,5 +82,5 @@ if __name__ == '__main__':
     sources = {name:Path(path) for name,path in (pair.split('=',1) for pair in args.source)}
     manifest = json.loads(args.manifest.read_text())
     if args.public:
-        manifest = {'/': manifest['/']}
+        manifest = public_routes(manifest)
     assemble(manifest, sources, args.destination)

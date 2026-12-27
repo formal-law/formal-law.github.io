@@ -10,6 +10,11 @@ async function check(browser, root) {
   });
   await page.goto(root, {waitUntil: "networkidle"});
   await page.waitForSelector('article .paragraph');
+  const oldRoot = root;
+  if (!process.argv.includes('--preview') && !root.endsWith('/israel/')) {
+    root += 'israel/';
+    assert.equal(page.url(), root);
+  }
   const title = await page.locator('h1').innerText();
   assert(title);
   assert.equal(await page.locator('.law[aria-current]').count(), 1);
@@ -50,7 +55,9 @@ async function check(browser, root) {
   await page.locator('.passage.selected .sectionRef').first().click();
   await page.waitForSelector('.heading.selected');
   const destination = await page.locator('.paragraph .copy').nth(1).getAttribute('href');
-  await page.goto(root + destination);
+  await page.goto(oldRoot + destination);
+  await page.waitForSelector('.paragraph.selected');
+  assert.equal(page.url(), root + destination);
   await page.reload();
   await page.waitForSelector('.paragraph.selected');
   assert.equal(await page.locator('.paragraph.selected').getAttribute('id'), destination.slice(1));
@@ -95,6 +102,22 @@ async function check(browser, root) {
   await page.waitForSelector('.passage');
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   console.log('RTL numbering, readings, law, paragraph, table of contents, query, definition, citation, history and mobile controls.');
+  // The source remains addressable when a helper leaves the reading list.
+  const helper = await page.evaluate(async () => {
+    const {laws} = await (await fetch('./catalog.json')).json();
+    const law = laws.find(item => item.library?.length);
+    if (law) return '#/' + encodeURIComponent(law.id) + '/reading/' + law.library[0];
+  });
+  if (helper) {
+    await page.goto(oldRoot + helper);
+    await page.waitForSelector('.libraryRule.selected');
+    assert.equal(page.url(), root + helper.replace('/reading/', '/code/'));
+    assert.equal(await page.locator('.libraryRule .readRule').count(), 0);
+    await page.click('#readingTab');
+    await page.waitForSelector('.passage');
+    assert.equal(await page.locator('.passage .copy[href="'+helper+'"]').count(), 0);
+    console.log('Old calculation link opens Code and the reading omits shared arithmetic.');
+  }
   assert.deepEqual(errors, []);
   if (!process.argv.includes('--preview')) return;
   await page.setViewportSize({width: 1280, height: 850});

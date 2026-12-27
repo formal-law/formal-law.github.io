@@ -63,10 +63,11 @@ test('readings are searchable by wording with deep links to their definitions', 
   assert.deepEqual(search('19'), []);
 });
 
-function checkRules(code, readings, ids) {
+function checkRules(code, readings, ids, library = []) {
   const heads = Array.from(codeLines(code)).filter(r => r.name);
   const declarations = new Set(heads.map(r => r.line));
-  const rules = heads.filter(r => r.kind === 'rule');
+  const rules = heads.filter(r => r.kind === 'rule' && !library.includes(r.line));
+  assert.equal(rules.length + library.length, heads.filter(r => r.kind === 'rule').length);
   assert.equal(readings.length, rules.length);
   function check(token) {
     if (typeof token === 'string') return;
@@ -86,7 +87,7 @@ function checkRules(code, readings, ids) {
 }
 
 test('every exported text round-trips and every paragraph is addressable', () => {
-  const root = process.env.SITE || 'output';
+  const root = process.env.SITE || 'output/israel';
   const catalog = JSON.parse(readFileSync(root + '/catalog.json'));
   const pin = JSON.parse(readFileSync('release.json'))['/'].book;
   assert.equal(catalog.revision, pin.revision);
@@ -111,7 +112,7 @@ test('every exported text round-trips and every paragraph is addressable', () =>
       }
       const raw = cache.get(file)[law.id];
       if (mode === 'reading') {
-        checkRules(code, raw, sectionIds);
+        checkRules(code, raw, sectionIds, law.library);
         ruleCount += raw.length;
         continue;
       }

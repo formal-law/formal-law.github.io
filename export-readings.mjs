@@ -82,7 +82,10 @@ function compose(doc) {
     else index = readingIndex(doc);
   }
 
-  return doc.relations.map((rule, i) => {
+  return doc.relations.flatMap((rule, i) => {
+    // Preserve the original index for planner addresses. Shared operations
+    // are available in Code, outside the sequence of legal provisions.
+    if (rule.library) return [];
     assert.equal(rule.line, lines.get(rule.name));
     const row = {line: rule.line, name: rule.name};
     const cite = j => rule.clauses[j].sections.map(id => {
@@ -179,7 +182,8 @@ async function* readings() {
     assert.equal(doc.id, book.id);
     const hash = createHash('sha256').update(doc.source).digest('hex');
     const rules = compose(doc);
-    yield JSON.stringify({id: book.folder, hash, rules}) + '\n';
+    const library = doc.relations.filter(r => r.library).map(r => r.line);
+    yield JSON.stringify({id: book.folder, hash, rules, library}) + '\n';
     if ((i + 1) % 200 === 0) console.log(i + 1, counts);
   }
 }

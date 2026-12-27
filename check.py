@@ -4,7 +4,7 @@ import gzip
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from assemble import assemble
+from assemble import assemble, public_routes
 from lawbook import load_readings
 
 def files(root):
@@ -18,6 +18,11 @@ with TemporaryDirectory() as tmp:
         (root/name).write_bytes(data)
         return dict(source='release', files={'index.html':[name, sha256(data).hexdigest()]})
     original = {'/':route('home'), 'examples':route('old'), 'israel':route('book')}
+    site = dict(original['/'], publicPath='israel', gateway=route('gateway')['files']['index.html'])
+    assemble(public_routes(dict(original, **{'/':site})), inputs, root/'public')
+    assert (root/'public/index.html').read_bytes() == b'gateway'
+    assert (root/'public/israel/index.html').read_bytes() == b'home'
+    assert not (root/'public/examples').exists()
     updated = dict(original, examples=route('new'))
     assemble(original, inputs, root/'first')
     assemble(updated, inputs, root/'second')

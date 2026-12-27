@@ -1,8 +1,8 @@
 # Formal Law
 
-The public site opens the Israeli lawbook in Hebrew. **EN** changes the controls. Press **/** to find a title or use **Contents** for the open law. A section heading links to the section. Each paragraph and code line has a copyable link. The source link goes to the same revision in GitHub.
+The [Israeli lawbook](https://formal-law.github.io/israel/) opens in Hebrew. While there is one book, the public root forwards to that path and preserves existing links. **EN** changes the controls. Press **/** to find a title or use **Contents** for the open law. A section heading links to the section. Each paragraph and code line has a copyable link. The source link goes to the same revision in GitHub.
 
-**Rules in words** presents the definitions in Hebrew using the [Hebrew renderer](https://github.com/formal-law/reader/tree/main/register) and the [Israeli register’s vocabulary](https://github.com/formal-law/israel/tree/main/reader). Follow a term to its definition or input, a section number or appendix heading to the law, or a code line to inspect the rule. Some rules require the explicit form to show all their conditions. Each reading has a copyable link.
+**Rules in words** presents the definitions in Hebrew using the [Hebrew renderer](https://github.com/formal-law/reader/tree/main/register) and the [Israeli register’s vocabulary](https://github.com/formal-law/israel/tree/main/reader). Follow a term to its definition or input, a section number or appendix heading to the law, or a code line to inspect the rule. The renderer keeps identifiers when vocabulary for a specific declaration is missing. Some rules require the explicit form to show all their conditions. Shared calendar calculations stay in Code. A link to an earlier reading of a helper opens that source line. Each reading has a copyable link.
 
 **Code** opens the law’s Hereby source. Follow a call to its declaration, click a declaration to find calls, or follow a numbered citation back to the text. The book icon beside a definition opens its Hebrew reading. The code icon beside a section finds clauses naming that section. If a number occurs twice, the reader leaves the citation unlinked.
 
@@ -24,7 +24,7 @@ Open **Query** to search one law or the collection. Select a passage before open
 
 Queries locate source material. They do not evaluate a case. Language models wrote the rules, and no lawyer has reviewed them.
 
-Links use `#/directory`, `#/directory/section`, `#/directory/section/paragraph`, `#/directory/reading/line` and `#/directory/code/line`. Paragraphs and lines start at 1. Repeated numbers gain a suffix starting at `~2`. A shared link follows the deployed edition. Later revisions can change numbering or paragraph order. Use the GitHub source link to cite the exact revision.
+Under `/israel/`, links use `#/directory`, `#/directory/section`, `#/directory/section/paragraph`, `#/directory/reading/line` and `#/directory/code/line`. Paragraphs and lines start at 1. Repeated numbers gain a suffix starting at `~2`. A shared link follows the deployed edition. Later revisions can change numbering or paragraph order. Use the GitHub source link to cite the exact revision.
 
 ## Public build
 
@@ -34,6 +34,7 @@ Use Python 3.10 or newer, Git, Node 22.12+ and Lean via elan. The Pages workflow
 work=$(mktemp -d)
 (cd ../hereby && lake build law)
 (cd ../israel && python3 -B tools/publish.py "$work/register")
+node ../israel/check-conventions.mjs "$work/register"
 node export-readings.mjs "$work/register" "$work/readings.jsonl.gz"
 python3 -B check.py
 python3 -B assemble.py release.json output --public --source site=. --source lawbook=../lawbook-israel --source readings="$work/readings.jsonl.gz"
@@ -59,7 +60,7 @@ from pathlib import Path
 
 path = Path('release.json')
 release = json.loads(path.read_text())
-for entry in release['/']['files'].values():
+for entry in [release['/']['gateway'], *release['/']['files'].values()]:
     entry[1] = sha256(Path(entry[0]).read_bytes()).hexdigest()
 path.write_text(json.dumps(release, indent=2) + '\n')
 PY
@@ -67,7 +68,7 @@ PY
 
 ## Combined offline preview
 
-The older examples, Israeli register and US routes stay separate from the public build. For an offline rehearsal with those routes, use the frozen artifacts below. Old example fragments and query strings at the root open the example reader in this preview. Run `node browser.cjs SITE_ROOT --preview` to include the older checks.
+The combined preview retains the reader at the root and the historical register at its old preview path. The public build uses the root gateway and the new lawbook path only. For an offline rehearsal with those routes, use the frozen artifacts below. Old example fragments and query strings at the root open the example reader in this preview. Run `node browser.cjs SITE_ROOT --preview` to include the older checks.
 
 ```sh
 python3 -B assemble.py release.json preview --source site=. --source lawbook=../lawbook-israel --source readings="$work/readings.jsonl.gz" --source pages=../dist/pages-dc2fcf8 --source us=../dist/us-4e28a48-f4c898a --source register=../dist/register-final --source examples=../dist/examples-phrasing

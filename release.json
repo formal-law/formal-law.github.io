@@ -4,19 +4,19 @@
     "files": {
       "index.html": [
         "index.html",
-        "17bd88b8c91e08492d5836d454cb894ef1381fc664fec90088301680e41704a7"
+        "55fdf5ff117a04e2033954a364d8e7c44b4964008ef5f79e7672141bca65c224"
       ],
       "reader.css": [
         "reader.css",
-        "3c1ab91ccf82d872dd89b98e56ca5d43794311c28a2c58f39fe99cb266eb2b13"
+        "a89626d55259ebf5dfae3cb1e3b988ec54ba881cabcb3378fbddb00901e0b127"
       ],
       "reader.mjs": [
         "reader.mjs",
-        "3ccc39c20e7ddd42d25e6951fd8c969c253e76fdaff56b19b51c129e96352a3a"
+        "43fbb62032861bfb0b6fd102a74065e45b4e75fe01ae6794768c1986b69846fa"
       ],
       "strings.mjs": [
         "strings.mjs",
-        "964283ae976491e70754e50644836645075049b98a6e09d6d76b70a09af813e1"
+        "77611b5a9a6a052cf778ae80fd361bf29cb32413793003d2b9bc517891de7225"
       ],
       "book.mjs": [
         "book.mjs",
@@ -24,7 +24,7 @@
       ],
       "render.mjs": [
         "render.mjs",
-        "7cdfe15246e8e7ad5527d40b1c9aa9df6d7a5172810ef96d1b2d935d3754e90e"
+        "100d3cae358253b02eb6acf7cf133f97c65b1c537a4bef740de20775bf06f5c6"
       ],
       "query.mjs": [
         "query.mjs",
@@ -66,14 +66,19 @@
     "book": {
       "repository": "formal-law/lawbook-israel",
       "revision": "f65345ff6de5b8cfde4283985789f1cadabbddba",
-      "readings": "838550948bf5583602ae7dc3c974c5fb3e1e1cb157be5f5b15700fc7c71a0efe"
+      "readings": "1d2bfb5f2487708b757e7b03c29a2fc287c35d091859f135be910aa1a7507880"
     },
     "renderer": {
       "hereby": "41b7ee3a8e0fb9aabb7ae875c2717729814eaa36",
-      "reader": "30a1081cd5dbbdd771da68fbd8dba2dcbfd5b4fe",
-      "israel": "c7f0b6a4f19e811b82cd934044f454b6962582dd",
+      "reader": "0322e527d494dca3ce5ee9fffc5513cf7a198e7c",
+      "israel": "b8dce865b2766a8f6200e392f759b49cf873ed67",
       "lawbook-tools": "e547fb66d3f831c0053929778acbaaa048fa953b"
-    }
+    },
+    "publicPath": "israel",
+    "gateway": [
+      "gateway.html",
+      "48bebdb7316f0253de773a42c99658f05bc6727784751c2026b41148ede05ccc"
+    ]
   },
   "examples": {
     "source": "examples",

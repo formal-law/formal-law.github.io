@@ -91,7 +91,10 @@ export function renderCode(article, law, source, rows, t) {
     const href = address(law.id, 'code', row.line);
     const code = el('code');
     const number = label(link(href, row.line, 'lineNo'), '#' + row.line);
-    if (row.kind === 'rule') {
+    if (law.library?.includes(row.line)) {
+      line.classList.add('libraryRule');
+      line.dataset.label = t('shared');
+    } else if (row.kind === 'rule') {
       const reading = label(link(address(law.id, 'reading', row.line), '', 'readRule'), t('readRule'));
       reading.append(icon('book'));
       line.append(reading);

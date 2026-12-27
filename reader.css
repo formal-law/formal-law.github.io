@@ -261,3 +261,7 @@ dialog::backdrop,.shade{background:#11293566}
 }
 @media (max-width:350px){#size{display:none}}
 @media print{.ruleSource,.readRule{display:none}}
+
+.line.libraryRule{margin-top:2.5rem}
+.libraryRule::after{content:attr(data-label);position:absolute;inset-inline-start:0;bottom:100%;
+  font:700 .79rem/1.65 UI,Arial,sans-serif;color:var(--muted)}

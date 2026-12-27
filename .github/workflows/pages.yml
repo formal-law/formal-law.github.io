@@ -71,6 +71,7 @@ jobs:
       - name: Verify publication history and render the Hebrew rules
         run: |
           (cd israel && python3 -B tools/publish.py "$RUNNER_TEMP/register")
+          node israel/check-conventions.mjs "$RUNNER_TEMP/register"
           node export-readings.mjs "$RUNNER_TEMP/register" "$RUNNER_TEMP/readings.jsonl.gz"
       - run: python3 -B check.py
       - run: python3 -B assemble.py release.json output --public --source site=. --source lawbook=lawbook-israel --source readings="$RUNNER_TEMP/readings.jsonl.gz"

@@ -119,6 +119,8 @@ def publish(repo, book, dest, archive=None):
             record = json.loads(raw) if raw else {}
             if record.get('hash') != sha256(content['code']).hexdigest():
                 raise ValueError(f'Missing or outdated readings for {slug}')
+            if record['library']:
+                law['library'] = record['library']
             content['reading'] = raw
         for key, data in content.items():
             if sizes[key] + len(data) > 768 * 1024:

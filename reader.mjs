@@ -188,7 +188,7 @@ function focusRoute(route) {
   const current = mode === 'code' && target ? lines[target - 1] : null;
   // An input declaration may occur between clauses of the same rule.
   const rule = current?.rule && lines.find(row => row.kind === 'rule' && row.name === current.rule);
-  $('readingTab').href = address(law.id, 'reading', rule?.line);
+  $('readingTab').href = address(law.id, 'reading', law.library?.includes(rule?.line) ? null : rule?.line);
   $('codeTab').href = address(law.id, 'code', mode === 'reading' ? target : null);
   active = target ? $(address(law.id, route.section, route.part).slice(1)) : null;
   if (active) {
@@ -210,6 +210,11 @@ async function navigate() {
   const route = locationOf(location.hash, catalog.laws[0].id);
   const next = catalog.laws.find(item => item.id === route?.id);
   if (!next) return fail('missing');
+  // Old links to arithmetic helpers still resolve to their precise source.
+  if (route.mode === 'reading' && next.library?.includes(route.part)) {
+    route.section = route.mode = 'code';
+    history.replaceState(null, '', address(next.id, 'code', route.part));
+  }
   const changed = law !== next || mode !== route.mode;
   try {
     if (changed || page.getAttribute('aria-busy') === 'true') {
