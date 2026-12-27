@@ -10,7 +10,7 @@ export function locationOf(hash, fallback) {
     const path = hash.slice(2).split('/').map(decodeURIComponent);
     const [id, section, part] = path;
     if (!id || path.length > 3 || section === '' || (part != null && !/^[1-9]\d*$/.test(part))) return null;
-    const mode = section === 'code' ? 'code' : 'text';
+    const mode = ['code', 'reading'].includes(section) ? section : 'text';
     return { id, mode, section, part: part && Number(part) };
   } catch {
     return null;
@@ -106,7 +106,7 @@ export async function sourceOf(law, mode) {
   const entry = cache.get(mode);
   try {
     const source = (await entry.data)[law.id];
-    if (typeof source !== 'string') throw new Error('Incomplete volume');
+    if (mode === 'reading' ? !Array.isArray(source) : typeof source !== 'string') throw new Error('Incomplete volume');
     return source;
   } catch (error) {
     if (cache.get(mode) === entry) cache.delete(mode);

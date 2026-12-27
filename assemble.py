@@ -46,7 +46,7 @@ def assemble(manifest, sources, output):
             for name, (src, digest) in release['files'].items():
                 install(name, src, digest)
             if 'book' in release:
-                publish(sources['lawbook'], release['book'], dest)
+                publish(sources['lawbook'], release['book'], dest, sources.get('readings'))
             # Only allow content-addressed edition files from the pinned index.
             if release.get('editions'):
                 index = json.loads((dest/'index.json').read_bytes())

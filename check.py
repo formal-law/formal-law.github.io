@@ -1,9 +1,11 @@
 """Exercise a route update, rollback and rejection of changed artifacts."""
 from hashlib import sha256
+import gzip
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from assemble import assemble
+from lawbook import load_readings
 
 def files(root):
     return {p.relative_to(root): p.read_bytes() for p in root.rglob('*') if p.is_file()}
@@ -53,4 +55,18 @@ with TemporaryDirectory() as tmp:
     else:
         raise AssertionError('Changed edition accepted')
     assert not (root/'mismatch').exists()
-print('Independent route update, rollback and rejection of a changed artifact passed.')
+    archive = root/'readings.jsonl.gz'
+    data = b'{"revision":"A"}\n{"id":"one","rules":[]}\n'
+    book = dict(revision='A', readings=sha256(data).hexdigest())
+    archive.write_bytes(gzip.compress(data))
+    assert set(load_readings(archive, book)) == {'one'}
+    for changed, message in [(data.replace(b'"A"', b'"B"'), 'Wrong reading revision'),
+                             (data.replace(b'"one"', b'"two"'), 'Changed readings')]:
+        archive.write_bytes(gzip.compress(changed))
+        try:
+            load_readings(archive, book)
+        except ValueError as e:
+            assert message in str(e)
+        else:
+            raise AssertionError('Mismatched readings accepted')
+print('Route update, rollback and rejection of changed artifacts and readings passed.')

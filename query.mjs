@@ -45,7 +45,7 @@ export function includesLaw(query, law) {
 export function* results(query, law, source) {
   const terms = query.terms.filter(t => t.field !== 'law');
   if (!terms.length) {
-    yield { href: address(law.id, query.mode === 'code' ? 'code' : null), text: law.title };
+    yield { href: address(law.id, query.mode === 'text' ? null : query.mode), text: law.title };
     return;
   }
   const words = terms.filter(t => t.field === 'text');
@@ -55,6 +55,19 @@ export function* results(query, law, source) {
     const line = fold(text);
     return words.every(t => matches(t, line));
   };
+  if (query.mode === 'reading') {
+    function phrase(part) {
+      if (typeof part === 'string') return part;
+      if (part[0] === 'section') return '';
+      const text = part.slice(part[0] === 'a' ? 2 : 1).map(phrase).join('');
+      return ['li', 'div', 'ol', 'th', 'td'].includes(part[0]) ? ' ' + text + ' ' : text;
+    }
+    for (const rule of source) {
+      const text = rule.body.map(phrase).join('').replace(/\s+/g, ' ').trim();
+      if (contains(text)) yield {href: address(law.id, 'reading', rule.line), caption: '#' + rule.line, text};
+    }
+    return;
+  }
   if (query.mode === 'text') {
     for (const row of sections(source)) {
       if (!filters.every(t => matches(t, row.number, true))) continue;

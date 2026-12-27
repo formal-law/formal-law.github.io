@@ -51,6 +51,40 @@ test('structural code filters and syntax errors', () => {
   }
 });
 
+test('readings are searchable by wording with deep links to their definitions', () => {
+  const source = [{line: 11, body: [['strong', 'Heading'], ['ol', ['li', 'red ', ['a', 2, 'blue']]],
+    ['section', '19']]}];
+  const search = text => [...results(parseQuery(text, 'reading'), law, source)];
+  const [hit] = search('heading "red blue"');
+  assert.equal(hit.href, address(law.id, 'reading', 11));
+  assert.equal(locationOf(hit.href).mode, 'reading');
+  assert.equal(hit.text, 'Heading red blue');
+  assert.deepEqual(search('red -blue'), []);
+  assert.deepEqual(search('19'), []);
+});
+
+function checkRules(code, readings, ids) {
+  const heads = Array.from(codeLines(code)).filter(r => r.name);
+  const declarations = new Set(heads.map(r => r.line));
+  const rules = heads.filter(r => r.kind === 'rule');
+  assert.equal(readings.length, rules.length);
+  function check(token) {
+    if (typeof token === 'string') return;
+    const [tag, ...children] = token;
+    if (tag === 'section') return assert(ids.has(children[0]));
+    if (tag === 'a') assert(declarations.has(children.shift()));
+    else assert(['div', 'strong', 'bdi', 'ol', 'li', 'table', 'thead', 'tbody', 'tr', 'th', 'td'].includes(tag));
+    children.forEach(check);
+  }
+  for (const [i, reading] of readings.entries()) {
+    assert.equal(reading.line, rules[i].line);
+    assert.equal(reading.name, rules[i].name);
+    assert(['planned', 'natural', 'explicit'].includes(reading.kind));
+    assert(reading.body.length);
+    reading.body.forEach(check);
+  }
+}
+
 test('every exported text round-trips and every paragraph is addressable', () => {
   const root = process.env.SITE || 'output';
   const catalog = JSON.parse(readFileSync(root + '/catalog.json'));
@@ -61,12 +95,13 @@ test('every exported text round-trips and every paragraph is addressable', () =>
   const ids = new Set();
   const cache = new Map();
   const normalize = s => s.replace(/\s/g, '');
-  let count = 0;
+  let count = 0, ruleCount = 0;
   for (const law of catalog.laws) {
     assert(!ids.has(law.id));
     ids.add(law.id);
     if (law.image) assert(existsSync(root + '/volumes/' + law.image));
-    for (const mode of ['text', 'code']) {
+    let code, sectionIds;
+    for (const mode of ['text', 'code', 'reading']) {
       const file = law[mode];
       if (!cache.has(file)) {
         const bytes = readFileSync(root + '/volumes/' + file);
@@ -75,11 +110,20 @@ test('every exported text round-trips and every paragraph is addressable', () =>
         cache.set(file, JSON.parse(bytes));
       }
       const raw = cache.get(file)[law.id];
+      if (mode === 'reading') {
+        checkRules(code, raw, sectionIds);
+        ruleCount += raw.length;
+        continue;
+      }
       assert(raw.length > 0);
-      if (mode === 'code') continue;
+      if (mode === 'code') {
+        code = raw;
+        continue;
+      }
       const rows = sections(raw);
       assert(rows.length);
-      assert.equal(new Set(rows.map(row => row.id)).size, rows.length);
+      sectionIds = new Set(rows.map(row => row.id));
+      assert.equal(sectionIds.size, rows.length);
       const reconstructed = [law.title];
       for (const row of rows) {
         reconstructed.push(...row.headings, row.number ? row.number + '. ' + row.title : row.title, ...row.paragraphs);
@@ -92,5 +136,5 @@ test('every exported text round-trips and every paragraph is addressable', () =>
       assert.equal(normalize(reconstructed.join('\n')) === normalize(raw), true, law.id);
     }
   }
-  console.log(ids.size, 'titles and', count, 'paragraphs');
+  console.log(ids.size, 'titles and', count, 'paragraphs and', ruleCount, 'readings');
 });

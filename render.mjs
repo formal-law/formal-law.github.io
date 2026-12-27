@@ -44,7 +44,13 @@ export function renderText(article, law, rows, t) {
     const href = address(law.id, row.id);
     const heading = el('h2', 'heading');
     const title = link(href, '');
-    if (row.number) title.append(el('bdi', 'number', row.number));
+    if (row.number) {
+      // A digit alone has no strong direction. Keep the period on its left
+      // in the Hebrew text even with English controls.
+      const number = el('bdi', 'number', row.number + '.');
+      number.dir = 'rtl';
+      title.append(number);
+    }
     title.append(row.title || t('intro'));
     heading.append(title);
     if (row.number) {
@@ -85,6 +91,11 @@ export function renderCode(article, law, source, rows, t) {
     const href = address(law.id, 'code', row.line);
     const code = el('code');
     const number = label(link(href, row.line, 'lineNo'), '#' + row.line);
+    if (row.kind === 'rule') {
+      const reading = label(link(address(law.id, 'reading', row.line), '', 'readRule'), t('readRule'));
+      reading.append(icon('book'));
+      line.append(reading);
+    }
     line.append(number, code);
     let last = 0;
     const tokens = /"(?:[^"]|"")*"|#[^\n]*|[\p{L}\d_]+/gu;
@@ -122,4 +133,57 @@ export function renderCode(article, law, source, rows, t) {
     listing.append(line);
   }
   return lines;
+}
+
+// Only a small set of display nodes is accepted. Addresses are built here,
+// so an exported phrase can never supply HTML or an external link.
+export function renderReadings(article, law, rules, rows, t) {
+  const definitions = new Set(rules.map(r => r.line));
+  const sections = new Set(rows.map(r => r.id));
+  function render(part) {
+    if (typeof part === 'string') return part;
+    const [tag, ...children] = part;
+    if (tag === 'section') {
+      const [id] = children;
+      if (!sections.has(id) || sections.has(id + '~2')) return '';
+      const section = label(link(address(law.id, id), '', 'sectionRef'), t('sectionLink'));
+      section.append('§ ', el('bdi', '', id.split('~')[0]));
+      return section;
+    }
+    if (tag === 'a') {
+      const line = children.shift();
+      const target = definitions.has(line) ? 'reading' : 'code';
+      const a = label(link(address(law.id, target, line), '', 'term'),
+        target === 'reading' ? t('readRule') : t('codeLine') + ' ' + line);
+      a.append(...children.map(render));
+      return a;
+    }
+    if (tag === 'table') {
+      const wrapper = el('div', 'schedule');
+      wrapper.tabIndex = 0;
+      const table = el('table');
+      table.append(...children.map(render));
+      for (const group of table.tBodies) {
+        if (group.rows.length > 1) group.rows[1].cells[0].colSpan = table.tHead.rows[0].cells.length;
+      }
+      wrapper.append(table);
+      return wrapper;
+    }
+    if (!['strong', 'bdi', 'ol', 'li', 'div', 'thead', 'tbody', 'tr', 'th', 'td'].includes(tag)) throw Error('Invalid reading');
+    const node = el(tag);
+    node.append(...children.map(render));
+    return node;
+  }
+  article.append(el('p', 'disclosure', t('readingNote')));
+  for (const rule of rules) {
+    const section = el('section', 'passage');
+    const wording = el('div', 'wording ' + rule.kind);
+    wording.append(...rule.body.map(render));
+    const source = link(address(law.id, 'code', rule.line), '', 'ruleSource');
+    source.append(icon('code'), t('codeLine') + ' ' + rule.line);
+    section.append(wording, source);
+    if (rule.kind === 'explicit') section.append(el('p', 'disclosure', t('explicit')));
+    anchor(section, address(law.id, 'reading', rule.line), t);
+    article.append(section);
+  }
 }

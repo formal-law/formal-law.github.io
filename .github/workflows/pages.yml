@@ -13,22 +13,67 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - id: book
+      - id: pins
         run: |
           echo "revision=$(jq -er '.["/"].book.revision' release.json)" >> "$GITHUB_OUTPUT"
+          jq -er '.["/"].renderer | to_entries[] | "\(.key)=\(.value)"' release.json >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: formal-law/lawbook-israel
-          ref: ${{ steps.book.outputs.revision }}
+          ref: ${{ steps.pins.outputs.revision }}
           path: lawbook-israel
+          fetch-depth: 0
           persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: formal-law/hereby
+          ref: ${{ steps.pins.outputs.hereby }}
+          path: hereby
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: formal-law/reader
+          ref: ${{ steps.pins.outputs.reader }}
+          path: reader
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: formal-law/israel
+          ref: ${{ steps.pins.outputs.israel }}
+          path: israel
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: formal-law/lawbook-tools
+          ref: ${{ steps.pins.outputs.lawbook-tools }}
+          path: lawbook-tools
+          persist-credentials: false
+      - name: Build Hereby with its pinned Lean toolchain
+        working-directory: hereby
+        env:
+          LEAN_NUM_THREADS: "2"
+        run: |
+          (
+            cd "$RUNNER_TEMP"
+            curl -fsSL --retry 3 -o elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+            echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum --check
+            tar -xzf elan.tar.gz elan-init
+            ./elan-init -y --default-toolchain none --no-modify-path
+          )
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lake build law
+      - name: Verify publication history and render the Hebrew rules
+        run: |
+          (cd israel && python3 -B tools/publish.py "$RUNNER_TEMP/register")
+          node export-readings.mjs "$RUNNER_TEMP/register" "$RUNNER_TEMP/readings.jsonl.gz"
       - run: python3 -B check.py
-      - run: python3 -B assemble.py release.json output --public --source site=. --source lawbook=lawbook-israel
+      - run: python3 -B assemble.py release.json output --public --source site=. --source lawbook=lawbook-israel --source readings="$RUNNER_TEMP/readings.jsonl.gz"
       - run: node --test test.mjs
       - name: Check navigation and queries in Chromium
         run: |

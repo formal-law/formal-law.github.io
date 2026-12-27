@@ -1,6 +1,6 @@
 import { address, fold, locationOf, readJSON, sections, sourceOf } from './book.mjs';
 import { parseQuery } from './query.mjs';
-import { el, icon, label, link, renderCode, renderText } from './render.mjs';
+import { el, icon, label, link, renderCode, renderText, renderReadings } from './render.mjs';
 import { translator } from './strings.mjs';
 
 const $ = id => document.getElementById(id);
@@ -61,8 +61,6 @@ function chooseNavigation(tab) {
   navigation = tab;
   $('books').setAttribute('aria-pressed', tab === 'books');
   $('contents').setAttribute('aria-pressed', tab === 'contents');
-  find.placeholder = t(tab === 'books' ? 'find' : 'filter');
-  find.setAttribute('aria-label', find.placeholder);
   showLinks(true);
 }
 
@@ -74,6 +72,8 @@ function showLinks(reveal = false) {
   const previous = links.scrollTop;
   const items = document.createDocumentFragment();
   const books = navigation === 'books';
+  find.placeholder = t(books ? 'find' : mode === 'text' ? 'filter' : 'findRule');
+  find.setAttribute('aria-label', find.placeholder);
   $('fullSearch').hidden = !search;
   if (books) {
     let group, list, count = 0;
@@ -109,8 +109,8 @@ function showLinks(reveal = false) {
     }
   } else {
     for (const row of lines) {
-      if (!row.name || !matches(row.name)) continue;
-      const a = link(address(law.id, 'code', row.line), '', 'entry');
+      if (!row.name || !matches(row.line + ' ' + row.name)) continue;
+      const a = link(address(law.id, mode, row.line), '', 'entry');
       a.dataset.key = row.line;
       a.dir = 'rtl';
       a.append(el('bdi', '', row.line), row.name.replaceAll('_', ' '));
@@ -134,7 +134,7 @@ function trackSection() {
   while (low < high) {
     const i = (low + high) >> 1;
     const key = entries[i].dataset.key;
-    const href = mode === 'text' ? address(law.id, key) : address(law.id, 'code', key);
+    const href = mode === 'text' ? address(law.id, key) : address(law.id, mode, key);
     if ($(href.slice(1)).getBoundingClientRect().top <= y) low = i + 1;
     else high = i;
   }
@@ -162,17 +162,19 @@ function draw(source) {
   if (mode === 'text') {
     renderText(content, law, rows, t);
     lines = null;
+  } else if (mode === 'reading') {
+    lines = source;
+    renderReadings(content, law, source, rows, t);
   } else {
     lines = renderCode(content, law, source, rows, t);
   }
   const count = mode === 'text' ? rows.filter(r => r.number).length : lines.length;
-  meta.append(number(count) + ' ' + t(mode === 'text' ? 'sections' : 'lines'), el('i'), sourceLink);
+  meta.append(number(count) + ' ' + t({text:'sections', reading:'rules', code:'lines'}[mode]), el('i'), sourceLink);
   content.append(el('footer', '', t('review')));
   page.replaceChildren(content);
   $('copyLaw').href = address(law.id);
   $('textTab').href = address(law.id);
-  $('codeTab').href = address(law.id, 'code');
-  for (const view of ['text','code']) {
+  for (const view of ['text','reading','code']) {
     if (view === mode) $(view + 'Tab').setAttribute('aria-current', 'page');
     else $(view + 'Tab').removeAttribute('aria-current');
   }
@@ -181,7 +183,12 @@ function draw(source) {
 function focusRoute(route) {
   active?.classList.remove('selected');
   $('missing')?.remove();
-  const target = route.section && !(mode === 'code' && !route.part);
+  const target = mode === 'text' ? route.section : route.part;
+  // Switching views at a deep link keeps the same definition in focus.
+  const current = mode === 'code' && target
+    ? lines.slice(0, target).findLast(row => row.kind === 'rule' || row.kind === 'input') : null;
+  $('readingTab').href = address(law.id, 'reading', current?.kind === 'rule' ? current.line : null);
+  $('codeTab').href = address(law.id, 'code', mode === 'reading' ? target : null);
   active = target ? $(address(law.id, route.section, route.part).slice(1)) : null;
   if (active) {
     active.classList.add('selected');
@@ -207,13 +214,13 @@ async function navigate() {
     if (changed || page.getAttribute('aria-busy') === 'true') {
       page.setAttribute('aria-busy', 'true');
       const text = await sourceOf(next, 'text');
-      const code = route.mode === 'code' ? await sourceOf(next, 'code') : null;
+      const source = route.mode === 'text' ? null : await sourceOf(next, route.mode);
       if (token !== generation) return;
       if (law !== next && $('scope').value === 'current') resetSearch();
       law = next;
       mode = route.mode;
       rows = sections(text);
-      draw(code);
+      draw(source);
       if (!$('hits').childElementCount) $('target').value = mode;
       samples();
       page.setAttribute('aria-busy', 'false');

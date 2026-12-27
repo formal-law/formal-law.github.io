@@ -1,5 +1,6 @@
 """Export only the reading files at a pinned lawbook-israel commit."""
 from hashlib import sha256
+import gzip
 import json
 import re
 import subprocess
@@ -55,11 +56,37 @@ def group(slug):
     return 'other'
 
 
-def publish(repo, book, dest):
+def load_readings(path, book):
+    """Keep the individual JSON lines compact until their source is installed."""
+    if path is None:
+        raise ValueError('Supply the pinned reading archive with --source readings=FILE')
+    # Pin the JSON lines independently of the runner's gzip implementation.
+    digest = sha256()
+    by_id = {}
+    with gzip.open(path) as stream:
+        header = next(stream)
+        digest.update(header)
+        if json.loads(header)['revision'] != book['revision']:
+            raise ValueError('Wrong reading revision')
+        for raw in stream:
+            digest.update(raw)
+            slug = json.loads(raw)['id']
+            if slug in by_id:
+                raise ValueError('Duplicate reading')
+            by_id[slug] = raw
+    if digest.hexdigest() != book['readings']:
+        raise ValueError('Changed readings')
+    return by_id
+
+
+def publish(repo, book, dest, archive=None):
     """Batch small files for book-wide queries. Text and code load independently."""
     folder = dest / 'volumes'
     folder.mkdir()
     laws, buckets = [], {'text': {}, 'code': {}}
+    if 'readings' in book:
+        readings = load_readings(archive, book)
+        buckets['reading'] = {}
     sizes = dict.fromkeys(buckets, 0)
 
     def flush(key):
@@ -86,12 +113,20 @@ def publish(repo, book, dest):
             law['image'] = sha256(image).hexdigest() + '.png'
             (folder / law['image']).write_bytes(image)
         laws.append(law)
-        for key, name in [('text', 'text.he.txt'), ('code', 'rules.law')]:
-            data = files[name]
+        content = {'text': files['text.he.txt'], 'code': files['rules.law']}
+        if 'reading' in buckets:
+            raw = readings.pop(slug, None)
+            record = json.loads(raw) if raw else {}
+            if record.get('hash') != sha256(content['code']).hexdigest():
+                raise ValueError(f'Missing or outdated readings for {slug}')
+            content['reading'] = raw
+        for key, data in content.items():
             if sizes[key] + len(data) > 768 * 1024:
                 flush(key)
-            buckets[key][slug] = data.decode()
+            buckets[key][slug] = record['rules'] if key == 'reading' else data.decode()
             sizes[key] += len(data)
+    if 'reading' in buckets and readings:
+        raise ValueError('Reading archive contains unknown laws')
     for key in buckets:
         flush(key)
     order = ['basic', 'acts', 'ordinances', 'other']

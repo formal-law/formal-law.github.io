@@ -4,31 +4,31 @@
     "files": {
       "index.html": [
         "index.html",
-        "b77aee070eedb02a5b5392d929cb038c259ad874e0a9f97c2e2c8bfa117af4ec"
+        "17bd88b8c91e08492d5836d454cb894ef1381fc664fec90088301680e41704a7"
       ],
       "reader.css": [
         "reader.css",
-        "b15be068cad6bd1b583bfa975f8898265fd0ee789c1f4222eee7933cb1734612"
+        "2fc0b65c4dd15815d503bca2ab183706f0e9949dbd1ddcf689b0927984083c9e"
       ],
       "reader.mjs": [
         "reader.mjs",
-        "ae7473b50a0679bac0f2e458c7761fc036e60f56d8aecd993215bc2e887ce81f"
+        "5919c670bba0d4c3e898eab02083f7a0e6b08cb7bffa6bda770a3307daaed9ee"
       ],
       "strings.mjs": [
         "strings.mjs",
-        "9aec16513abd1db594a6d4583eb0091ae3a52c47c7a7d1bf7b9ceb19136e7a0a"
+        "964283ae976491e70754e50644836645075049b98a6e09d6d76b70a09af813e1"
       ],
       "book.mjs": [
         "book.mjs",
-        "6bc983758ca7e81cda15bb34974928ea4bec296c430badef6c0d5a047e31bf77"
+        "0c4cabd484936f407c5adc8cb9650d529f0589ebfa1ddb260f0001918e36368d"
       ],
       "render.mjs": [
         "render.mjs",
-        "28582498a917c82f299589486544bbe969cde94747377ac495ee6775d93cc1bf"
+        "1022fc2d828d2fdf8c329e30ab06bf3e30ba3dbfb5e43a9a244205970e0c8b8d"
       ],
       "query.mjs": [
         "query.mjs",
-        "518a9d237eb38eb453d174ee07c82c9e534649aa65584ad01c13d4697f39080e"
+        "247c5a703e05110504dbae4a8c27785cfabd7663116d1582fb2aef261626e72d"
       ],
       "search.mjs": [
         "search.mjs",
@@ -65,7 +65,14 @@
     },
     "book": {
       "repository": "formal-law/lawbook-israel",
-      "revision": "f65345ff6de5b8cfde4283985789f1cadabbddba"
+      "revision": "f65345ff6de5b8cfde4283985789f1cadabbddba",
+      "readings": "d523c6516952ea40f1ff636b95f4899c3fe6bedf83b8409d6ee9f7a20279a92c"
+    },
+    "renderer": {
+      "hereby": "41b7ee3a8e0fb9aabb7ae875c2717729814eaa36",
+      "reader": "30a1081cd5dbbdd771da68fbd8dba2dcbfd5b4fe",
+      "israel": "c7f0b6a4f19e811b82cd934044f454b6962582dd",
+      "lawbook-tools": "e547fb66d3f831c0053929778acbaaa048fa953b"
     }
   },
   "examples": {

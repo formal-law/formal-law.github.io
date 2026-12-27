@@ -13,6 +13,42 @@ async function check(browser, root) {
   const title = await page.locator('h1').innerText();
   assert(title);
   assert.equal(await page.locator('.law[aria-current]').count(), 1);
+  // Check the glyph positions, since the DOM order alone cannot test bidi layout.
+  async function checkNumber() {
+    assert(await page.locator('.number').first().evaluate(number => {
+      const text = number.firstChild;
+      const x = i => {
+        const range = new Range();
+        range.setStart(text, i);
+        range.setEnd(text, i + 1);
+        return range.getBoundingClientRect().x;
+      };
+      return text.data.endsWith('.') && x(text.length - 1) < x(0);
+    }));
+  }
+  await checkNumber();
+  await page.click('#readingTab');
+  await page.waitForSelector('.passage .wording strong');
+  const first = page.locator('.passage').first();
+  const href = await first.locator('.copy').getAttribute('href');
+  const term = (await first.locator('strong').first().innerText()).match(/\p{L}+/u)[0];
+  await first.locator('.ruleSource').click();
+  await page.waitForSelector('.rule.selected');
+  assert.equal(await page.locator('#readingTab').getAttribute('href'), href);
+  await page.click('.rule.selected .readRule');
+  await page.waitForSelector('.passage.selected');
+  await page.reload();
+  await page.waitForSelector('.passage.selected');
+  assert.equal(page.url(), root + href);
+  await page.click('#ask');
+  assert.equal(await page.inputValue('#target'), 'reading');
+  await page.fill('#question', term);
+  await page.click('#run');
+  await page.waitForSelector('.result[href*="/reading/"]');
+  assert.equal(await page.locator('.result').first().getAttribute('href'), href);
+  await page.click('#dismiss');
+  await page.locator('.passage.selected .sectionRef').first().click();
+  await page.waitForSelector('.heading.selected');
   const destination = await page.locator('.paragraph .copy').nth(1).getAttribute('href');
   await page.goto(root + destination);
   await page.reload();
@@ -54,7 +90,11 @@ async function check(browser, root) {
   }
   await page.waitForSelector('html[lang=en] .paragraph');
   assert.equal(await page.locator('article').getAttribute('dir'), 'rtl');
-  console.log('Law, paragraph, table of contents, query, definition, citation, history and mobile controls.');
+  await checkNumber();
+  await page.click('#readingTab');
+  await page.waitForSelector('.passage');
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  console.log('RTL numbering, readings, law, paragraph, table of contents, query, definition, citation, history and mobile controls.');
   assert.deepEqual(errors, []);
   if (!process.argv.includes('--preview')) return;
   await page.setViewportSize({width: 1280, height: 850});
