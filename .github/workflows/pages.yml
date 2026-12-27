@@ -1,0 +1,53 @@
+name: Publish lawbook
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: book
+        run: |
+          echo "revision=$(jq -er '.["/"].book.revision' release.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: formal-law/lawbook-israel
+          ref: ${{ steps.book.outputs.revision }}
+          path: lawbook-israel
+          persist-credentials: false
+      - run: python3 -B check.py
+      - run: python3 -B assemble.py release.json output --public --source site=. --source lawbook=lawbook-israel
+      - run: node --test test.mjs
+      - name: Check navigation and queries in Chromium
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.60.0
+          python3 -m http.server 8000 --bind localhost --directory output &
+          trap 'kill $!' EXIT
+          CHROMIUM="$(command -v google-chrome)" node browser.cjs http://localhost:8000/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: output
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

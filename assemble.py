@@ -6,6 +6,8 @@ import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from lawbook import publish
+
 def relative(path):
     p = Path(path)
     if p.is_absolute() or not p.parts or '..' in p.parts or p.as_posix() != path:
@@ -33,11 +35,18 @@ def assemble(manifest, sources, output):
                 target = dest/relative(name)
                 if name=='index.html' and release.get('archive'):
                     data=data.replace(b'<meta charset="utf-8">', b'<meta charset="utf-8"><meta name="archive">', 1)
+                if route == '/' and name == 'index.html' and 'examples' in manifest:
+                    # Historical Hereby links belong to the combined offline preview only.
+                    data = data.replace(b'<!-- preview routes -->', (
+                        b'<script>if(!location.hash.startsWith("#/") && (location.hash || location.search))'
+                        b'location.replace("./examples/"+location.search+location.hash)</script>'))
                 target.parent.mkdir(exist_ok=True, parents=True)
                 with target.open('xb') as stream:
                     stream.write(data)
             for name, (src, digest) in release['files'].items():
                 install(name, src, digest)
+            if 'book' in release:
+                publish(sources['lawbook'], release['book'], dest)
             # Only allow content-addressed edition files from the pinned index.
             if release.get('editions'):
                 index = json.loads((dest/'index.json').read_bytes())
@@ -58,6 +67,11 @@ if __name__ == '__main__':
     parser.add_argument('manifest', type=Path)
     parser.add_argument('destination', type=Path)
     parser.add_argument('--source', action='append', default=[], metavar='NAME=DIR')
+    parser.add_argument('--public', action='store_true',
+                        help='Build only the lawbook, excluding private preview routes')
     args = parser.parse_args()
     sources = {name:Path(path) for name,path in (pair.split('=',1) for pair in args.source)}
-    assemble(json.loads(args.manifest.read_text()), sources, args.destination)
+    manifest = json.loads(args.manifest.read_text())
+    if args.public:
+        manifest = {'/': manifest['/']}
+    assemble(manifest, sources, args.destination)

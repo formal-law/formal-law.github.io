@@ -4,8 +4,68 @@
     "files": {
       "index.html": [
         "index.html",
-        "53fc68c7be0dc00d463ff4db2e9e37adecfba6635b34116be3863ca7dceb903a"
+        "b77aee070eedb02a5b5392d929cb038c259ad874e0a9f97c2e2c8bfa117af4ec"
+      ],
+      "reader.css": [
+        "reader.css",
+        "b15be068cad6bd1b583bfa975f8898265fd0ee789c1f4222eee7933cb1734612"
+      ],
+      "reader.mjs": [
+        "reader.mjs",
+        "ae7473b50a0679bac0f2e458c7761fc036e60f56d8aecd993215bc2e887ce81f"
+      ],
+      "strings.mjs": [
+        "strings.mjs",
+        "9aec16513abd1db594a6d4583eb0091ae3a52c47c7a7d1bf7b9ceb19136e7a0a"
+      ],
+      "book.mjs": [
+        "book.mjs",
+        "6bc983758ca7e81cda15bb34974928ea4bec296c430badef6c0d5a047e31bf77"
+      ],
+      "render.mjs": [
+        "render.mjs",
+        "28582498a917c82f299589486544bbe969cde94747377ac495ee6775d93cc1bf"
+      ],
+      "query.mjs": [
+        "query.mjs",
+        "518a9d237eb38eb453d174ee07c82c9e534649aa65584ad01c13d4697f39080e"
+      ],
+      "search.mjs": [
+        "search.mjs",
+        "ef3dc46ba1269fed6941df351827155411ba8181d61d0486476a86beb3ff8657"
+      ],
+      "icons.svg": [
+        "icons.svg",
+        "92d64b6d078d81b724a25fa456aa1bf1a95328c0faeedc756ccbc3f43911f07f"
+      ],
+      "book.svg": [
+        "book.svg",
+        "eade8d44227f87e4d032bbf7ded766f2def9a0545a120ba4bf09c5512f31ca84"
+      ],
+      "fonts/NotoSansHebrew-Bold.ttf": [
+        "fonts/NotoSansHebrew-Bold.ttf",
+        "d3b01343f71e8a93fffb84c345a1aecbaf4694b98d0eaace916cb9eac9e6dcd3"
+      ],
+      "fonts/NotoSansHebrew-Regular.ttf": [
+        "fonts/NotoSansHebrew-Regular.ttf",
+        "436900d5ad77d33e4234247f3076eaecd25b92b9bea0519514f684140e3566a7"
+      ],
+      "fonts/NotoSerifHebrew-Bold.ttf": [
+        "fonts/NotoSerifHebrew-Bold.ttf",
+        "95150a28d438cba6c79393ef18ad06f39a8b53a7d457e61d8c9d585176ef36da"
+      ],
+      "fonts/NotoSerifHebrew-Regular.ttf": [
+        "fonts/NotoSerifHebrew-Regular.ttf",
+        "789b7e7e3ff4d95a5e105872a385db12c50c08b60ad5b773d25a3bec86621abf"
+      ],
+      "fonts/OFL.txt": [
+        "fonts/OFL.txt",
+        "ebc734c56c69d54a71b5c413909110149a7bb824f64ab8ed5af5af67fe1962ca"
       ]
+    },
+    "book": {
+      "repository": "formal-law/lawbook-israel",
+      "revision": "f65345ff6de5b8cfde4283985789f1cadabbddba"
     }
   },
   "examples": {

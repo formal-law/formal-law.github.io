@@ -9,10 +9,54 @@ async function check(browser, root) {
     if (response.status() >= 400) errors.push(response.url());
   });
   await page.goto(root, {waitUntil: "networkidle"});
-  const links = await page.locator("nav a").evaluateAll(items => items.map(item => item.href));
-  assert.deepEqual(links, ["israel/", "us/", "us/guide/", "examples/"].map(route => root + route));
+  await page.waitForSelector('article .paragraph');
+  const title = await page.locator('h1').innerText();
+  assert(title);
+  assert.equal(await page.locator('.law[aria-current]').count(), 1);
+  const destination = await page.locator('.paragraph .copy').nth(1).getAttribute('href');
+  await page.goto(root + destination);
+  await page.reload();
+  await page.waitForSelector('.paragraph.selected');
+  assert.equal(await page.locator('.paragraph.selected').getAttribute('id'), destination.slice(1));
+
+  await page.locator('#contents').click();
+  await page.locator('.entry').first().click();
+  await page.waitForSelector('.heading.selected');
+  await page.locator('#ask').click();
+  const section = await page.locator('.section').first().getAttribute('data-section');
+  await page.locator('#question').fill('section:' + section);
+  await page.locator('#run').click();
+  await page.waitForSelector('.result');
+  await page.locator('.result').first().click();
+  await page.locator('#question').fill('kind:rule');
+  await page.locator('#question').press('Enter');
+  await page.locator('.result[href*="/code/"]').first().click();
+  await page.waitForSelector('.rule.selected');
+  await page.locator('#dismiss').click();
+  await page.locator('a.call').first().click();
+  await page.waitForSelector('.selected .definition');
+  await page.locator('a.citation').first().click();
+  await page.waitForSelector('.heading.selected');
+
+  await page.locator('#books').click();
+  const second = await page.locator('.law').nth(1).innerText();
+  await page.locator('#find').fill(second);
+  await page.locator('#links a').first().click();
+  await page.waitForFunction(t => document.querySelector('h1')?.innerText === t, second);
+  await page.goBack();
+  await page.waitForFunction(t => document.querySelector('h1')?.innerText === t, title);
+
   await page.setViewportSize({width: 375, height: 780});
-  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.locator('#library').waitFor({state: 'hidden'});
+  for (const id of ['menu', 'menu', 'ask', 'dismiss', 'language']) {
+    await page.locator('#' + id).click();
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  await page.waitForSelector('html[lang=en] .paragraph');
+  assert.equal(await page.locator('article').getAttribute('dir'), 'rtl');
+  console.log('Law, paragraph, table of contents, query, definition, citation, history and mobile controls.');
+  assert.deepEqual(errors, []);
+  if (!process.argv.includes('--preview')) return;
   await page.setViewportSize({width: 1280, height: 850});
   for (const suffix of ["israel/#lost", "israel/archive/?lang=en", "us/", "us/guide/#handover", "?lang=en#responses"]) {
     await page.goto(root + suffix, {waitUntil: "networkidle"});

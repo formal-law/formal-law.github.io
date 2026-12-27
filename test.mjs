@@ -1,0 +1,96 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { address, codeLines, fold, locationOf, sections } from './book.mjs';
+import { includesLaw, parseQuery, results } from './query.mjs';
+
+const law = { id: 'א-ב', title: 'Book Alpha' };
+const source = 'Book Alpha\nPreface\n\n1. Start\n\nred ink\n\nblue ink\n\n1א. Next\n\nred blue\n\n1. Again\n\nlast';
+const code = 'נתון test(x)\nהגדרה first(x)\n  לפי "1(א) note" אם test(x)\n# test(x)\nהגדרה second(x)\n  לפי "1" אם first(x)';
+
+function hits(text, mode) {
+  const query = parseQuery(text, mode);
+  return includesLaw(query, law)
+    ? [...results(query, law, query.mode === 'text' ? source : code)].map(h => h.href)
+    : [];
+}
+
+test('preambles, repeated section numbers and encoded links', () => {
+  assert.deepEqual(sections(source).map(r => r.id), ['intro', '1', '1א', '1~2']);
+  assert.deepEqual(locationOf(address(law.id, '1א', 1)), {id: law.id, mode: 'text', section: '1א', part: 1});
+  assert.equal(locationOf(address(law.id, 'code', 5)).mode, 'code');
+  assert.equal(locationOf('#/%zz'), null);
+  assert.equal(locationOf('#/test/2/0'), null);
+  assert.equal(locationOf('#/test/2/3/4'), null);
+  assert.equal(fold('א־ב: ג״ד'), fold('א_ב גד'));
+});
+
+test('queries combine terms within one paragraph and use exact section numbers', () => {
+  assert.deepEqual(hits('ink -blue'), [address(law.id, '1', 1)]);
+  assert.deepEqual(hits('red blue'), [address(law.id, '1א', 1)]);
+  assert.deepEqual(hits('law:"book alpha" "blue ink"'), [address(law.id, '1', 2)]);
+  assert.deepEqual(hits('law:other ink'), []);
+  assert.deepEqual(hits('סעיף:1'), [address(law.id, '1'), address(law.id, '1~2')]);
+  assert.deepEqual(hits('section:1א red', 'code'), [address(law.id, '1א', 1)]);
+  assert.deepEqual(hits('law:Alpha'), [address(law.id)]);
+});
+
+test('structural code filters and syntax errors', () => {
+  assert.deepEqual(hits('kind:input'), [address(law.id, 'code', 1)]);
+  assert.deepEqual(hits('rule:first kind:clause'), [address(law.id, 'code', 3)]);
+  assert.deepEqual(hits('uses:test'), [address(law.id, 'code', 3)]);
+  assert.deepEqual(hits('uses:first'), [address(law.id, 'code', 6)]);
+  assert.deepEqual(hits('cites:1'), [address(law.id, 'code', 3), address(law.id, 'code', 6)]);
+  const interrupted = code.replace('  לפי', '# note\nנתון x(y)\n  לפי');
+  assert.equal([...codeLines(interrupted)][4].rule, 'first');
+  const label = 'לפי "1(א)(2),3א,4–7 text" אם test(x)';
+  assert.deepEqual([...codeLines(label)][0].refs.map(r => r.id), ['1','3א','4','7']);
+  for (const value of ['', 'law:', 'law:"', 'kind:bad', 'test:3', 'rule:b section:1', 'section:a']) {
+    assert.throws(() => parseQuery(value), Error, value);
+  }
+});
+
+test('every exported text round-trips and every paragraph is addressable', () => {
+  const root = process.env.SITE || 'output';
+  const catalog = JSON.parse(readFileSync(root + '/catalog.json'));
+  const pin = JSON.parse(readFileSync('release.json'))['/'].book;
+  assert.equal(catalog.revision, pin.revision);
+  assert.equal(catalog.repository, pin.repository);
+  assert.ok(catalog.laws.length);
+  const ids = new Set();
+  const cache = new Map();
+  const normalize = s => s.replace(/\s/g, '');
+  let count = 0;
+  for (const law of catalog.laws) {
+    assert(!ids.has(law.id));
+    ids.add(law.id);
+    if (law.image) assert(existsSync(root + '/volumes/' + law.image));
+    for (const mode of ['text', 'code']) {
+      const file = law[mode];
+      if (!cache.has(file)) {
+        const bytes = readFileSync(root + '/volumes/' + file);
+        assert.equal(createHash('sha256').update(bytes).digest('hex') + '.json', file);
+        if (cache.size >= 6) cache.delete(cache.keys().next().value);
+        cache.set(file, JSON.parse(bytes));
+      }
+      const raw = cache.get(file)[law.id];
+      assert(raw.length > 0);
+      if (mode === 'code') continue;
+      const rows = sections(raw);
+      assert(rows.length);
+      assert.equal(new Set(rows.map(row => row.id)).size, rows.length);
+      const reconstructed = [law.title];
+      for (const row of rows) {
+        reconstructed.push(...row.headings, row.number ? row.number + '. ' + row.title : row.title, ...row.paragraphs);
+        for (let i = 1; i <= row.paragraphs.length; i++) {
+          const route = locationOf(address(law.id, row.id, i));
+          assert(route.id === law.id && route.section === row.id && route.part === i && route.mode === 'text');
+          count++;
+        }
+      }
+      assert.equal(normalize(reconstructed.join('\n')) === normalize(raw), true, law.id);
+    }
+  }
+  console.log(ids.size, 'titles and', count, 'paragraphs');
+});

@@ -1,20 +1,94 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Formal Law · Reading room</title>
-<script>if(location.hash || location.search)location.replace('./examples/'+location.search+location.hash)</script>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#182c34;font:17px/1.55 system-ui}
-main{max-width:52rem;margin:8vh auto;padding:0 6vw}header{color:#895029;letter-spacing:.16em;font-weight:650;font-size:.8rem;text-transform:uppercase}
-h1,h2{font:normal 3.4rem/1.12 Georgia,serif;letter-spacing:-.035em;margin:.5em 0}p{max-width:40rem;margin:.4em 0;color:#455863}
-nav{margin:2.8em 0;border-bottom:1px solid #bac5c3}a{display:block;color:inherit;padding:1.4em 0;border-top:1px solid #bac5c3;text-decoration:none}
-a:hover,a:focus-visible{background:#efeee6}h2{font-size:1.65rem;margin:0;letter-spacing:-.015em}a:after{content:'↗';float:right;margin-top:-2em;color:#895029}a p{padding-right:2rem;font-size:.95rem}
-small{color:#54656a}
-</style>
-<main><header>Formal Law</header><h1>Reading room</h1>
-<p>Read a provision, inspect its interpretation and change the facts of a case to see how the answer follows.</p>
-<nav aria-label="Collections">
-<a href="./israel/"><h2><bdi lang="he">ספר החוקים הישראלי</bdi> · Israel</h2><p>Read 1,086 laws in Hebrew, inspect their rules and compare editions.</p></a>
-<a href="./us/"><h2>United States Constitution</h2><p>Browse the text and its amendments alongside selected formal readings.</p></a>
-<a href="./us/guide/"><h2>Constitutional cases</h2><p>Change the facts behind an election, a transfer of authority or a bill.</p></a>
-<a href="./examples/"><h2>Hereby examples</h2><p>Explore how rules handle evidence, time and competing interpretations.</p></a>
-</nav><small>Research editions. Check the cited sources and the scope of each reading.</small></main></html>
+<html dir="rtl" lang="he">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#142e3b">
+  <title>ספר החוקים · ישראל</title>
+  <link rel="icon" href="book.svg">
+  <link rel="stylesheet" href="reader.css">
+  <link rel="preload" href="fonts/NotoSerifHebrew-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <!-- preview routes -->
+  <script type="module" src="reader.mjs"></script>
+</head>
+<body>
+<header>
+  <button id="menu" class="icon" aria-controls="library" aria-expanded="true" data-label="menu"><svg><use href="icons.svg#pane"/></svg></button>
+  <a class="brand" href="#/"><img src="book.svg" alt="" width="39" height="39"><strong data-t="brand">ספר החוקים</strong><span data-t="country">ישראל</span></a>
+  <div class="spacer"></div>
+  <button id="language" lang="en">EN</button>
+  <button id="about" class="icon" data-label="about"><svg><use href="icons.svg#info"/></svg></button>
+  <button id="ask" aria-controls="panel" aria-expanded="false"><svg><use href="icons.svg#query"/></svg><span data-t="query">שאילתה</span></button>
+</header>
+<div id="layout">
+  <aside id="library" data-label="menu">
+    <div class="searchbox">
+      <svg><use href="icons.svg#search"/></svg>
+      <input id="find" type="search" dir="auto" autocomplete="off" data-placeholder="find" aria-keyshortcuts="/">
+      <kbd>/</kbd>
+    </div>
+    <div class="tabs">
+      <button id="books" aria-pressed="true"><span data-t="laws">חוקים</span><small id="count"></small></button>
+      <button id="contents" aria-pressed="false"><span data-t="contents">תוכן עניינים</span></button>
+    </div>
+    <nav id="links"></nav>
+    <button id="fullSearch" hidden><svg><use href="icons.svg#search"/></svg><span data-t="full"></span></button>
+  </aside>
+  <main>
+    <div id="toolbar">
+      <a id="textTab"><svg><use href="icons.svg#book"/></svg><span data-t="text">נוסח החוק</span></a>
+      <a id="codeTab"><svg><use href="icons.svg#code"/></svg><span data-t="code">קוד</span></a>
+      <div class="spacer"></div>
+      <button class="icon" id="size" data-label="size" aria-pressed="false">א<span>א</span></button>
+      <a id="copyLaw" data-label="copyLaw" class="copy"><svg><use href="icons.svg#link"/></svg><span data-t="link">קישור לחוק</span></a>
+    </div>
+    <div id="reading" tabindex="0">
+      <article id="page" dir="rtl" lang="he" aria-busy="true">
+        <p role="status">טעינת ספר החוקים…</p>
+      </article>
+    </div>
+  </main>
+  <button class="shade" hidden tabindex="-1" data-label="close"></button>
+  <aside id="panel" hidden data-label="query">
+    <div class="panelHead">
+      <svg><use href="icons.svg#query"/></svg><h2 data-t="query"></h2>
+      <button id="dismiss" class="icon" data-label="close"><svg><use href="icons.svg#close"/></svg></button>
+    </div>
+    <form id="search">
+      <div class="fields">
+        <select id="scope" data-label="scope">
+          <option value="current" data-t="current"></option>
+          <option value="all" data-t="all"></option>
+        </select>
+        <select id="target" data-label="target">
+          <option value="text" data-t="text"></option>
+          <option value="code" data-t="code"></option>
+        </select>
+      </div>
+      <textarea id="question" rows="2" dir="auto" data-placeholder="question" spellcheck="false"></textarea>
+      <button class="primary" id="run"><svg><use href="icons.svg#search"/></svg><span data-t="run"></span></button>
+    </form>
+    <div id="hints">
+      <div id="samples"></div>
+      <details>
+        <summary data-t="syntax"></summary>
+        <p data-t="tips"></p>
+        <dl id="syntax"></dl>
+      </details>
+    </div>
+    <div id="message" role="status"></div>
+    <div id="hits"></div>
+    <button id="more" hidden data-t="more"></button>
+  </aside>
+</div>
+<dialog>
+  <button class="icon" id="close" data-label="close" autofocus><svg><use href="icons.svg#close"/></svg></button>
+  <h2 data-t="about"></h2>
+  <p data-t="edition"></p>
+  <p data-t="warning"></p>
+  <a id="revision" target="_blank" rel="noopener" dir="ltr"></a>
+</dialog>
+<div id="notice" role="status" hidden></div>
+<noscript>יש להפעיל JavaScript לקריאת ספר החוקים.</noscript>
+</body>
+</html>
