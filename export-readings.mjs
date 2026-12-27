@@ -128,7 +128,7 @@ function compose(doc) {
     const result = definition(rule, lex, (node, env, origin) => {
       origins.push(origin.wording.kind);
       return call(node);
-    }, undefined, {tables: true, conclusions: true});
+    }, undefined, {tables: true, conclusions: true, topics: true});
     const guard = text => ['div', 'תחום ההגדרה – ', ...parts(text),
       '. מחוץ לתחום זה התשובה תלויה בקביעה חיצונית לגבי הצירוף הנבדק.'];
     if (result) {
@@ -167,11 +167,7 @@ function compose(doc) {
           body.push(['ol', ...items.map((item, j) => ['li', ...parts(item), ...cite(j)])]);
         }
       } else {
-        // A nominal title is a topic. Introduce a complete sentence
-        // beneath it instead of leaving a free-standing “if” clause.
-        const text = title && !result.coverage
-          ? result.text.replace(/^(לעניין .*?, )?אם /u, '$1הכלל מתקיים אם ')
-          : result.text;
+        const text = result.text;
         const joined = (phrase || lex.statement(rule.name)) && !result.coverage && text.startsWith('אם ');
         body.push(title ? '' : joined ? ' ' : ' – ', ...parts(text), text.endsWith('</ol>') ? '' : '.', ...cite(0));
       }
