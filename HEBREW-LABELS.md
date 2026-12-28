@@ -109,3 +109,65 @@ il2000791@138 il2000586@70 il2000795@25 il2001139@113 il2000034@236 il2001186@63
 Language models produced and reviewed these examples. The sample
 tests wording preferences within this experiment. Other work may have
 used the same titles. No lawyer has checked the readings or the models.
+
+## When the title is itself a condition
+
+In the [Antiquities Authority example](https://formal-law.github.io/israel/#/חוק-רשות-העתיקות/reading/339),
+the question is whether a particular person has a power of seizure.
+One condition is holding the office of inspector at that moment.
+
+| Earlier | Revised |
+| --- | --- |
+| המפקח הוא מפקח באותו רגע | האדם הוא מפקח באותו רגע |
+
+The first version sounds like a tautology. The second leaves the
+qualification to be established. References to this person in the
+remaining conditions change with it. The [grammar](https://github.com/formal-law/reader/commit/a36c1d0)
+compares the title with the test on that variable, allowing an
+additional time argument. It uses the neutral reference only when no
+label is needed to tell people apart. For two participants, losing a
+title can make it hard to follow who did what to whom.
+
+### How far to take the change
+
+A [draft comparison](https://github.com/formal-law/israel/blob/revision/primary/inventory/questions/roles.md)
+turned up references like “the supplier is a supplier”. We tried
+replacing a matching role name even when the test also concerned
+another party or a contract. With two people the alternative used
+the person label in parentheses. Four language model editors each
+saw six pairs of complete readings from different titles. Each pair
+had one judgment, with the order randomized. The alternative lost
+**14 to 10**. In particular, reviewers found it harder to follow
+parentage and employment relationships.
+
+For the next comparison we used the released rules. We took the 23
+changed readings where the title also named a test with just the
+person and possibly a time. A different group of four editors read
+these pairs in random order with one judgment per pair. They saw
+the two Hebrew texts, without the source or an indication of which
+was new.
+
+| Form of the alternative | Preferred alternative | Preferred earlier |
+| --- | ---: | ---: |
+| The person can be identified without a label | 9 | 0 |
+| The person still needs a label | 2 | 12 |
+
+We chose the boundary **after** reading the comments. These are
+exploratory judgments. Six of the nine retained changes come from
+one title. No human preference or legal accuracy follows from them.
+The new export differs from [the previous one](https://github.com/formal-law/formal-law.github.io/blob/ed8fb86/release.json)
+in exactly these nine readings. Their references and order match.
+The formal rules are unchanged.
+
+| Title ID | Lines with neutral reference | Lines retaining separate labels |
+| --- | --- | --- |
+| `il2000338` | | 307, 312 |
+| `il2000768` | 155 | 104, 193 |
+| `il2000770` | | 80, 84 |
+| `il2000791` | 171, 173 | 169 |
+| `il2001206` | 278, 283, 323, 333, 336, 339 | 209, 214, 226, 229, 291, 342, 344 |
+
+In the last group the editors preferred the alternative at 342 and
+344. The same convention for several people therefore retains some
+awkward repetitions. A role in the declaration still cannot establish
+the corresponding legal status. Use **Show formal rule** to check it.
