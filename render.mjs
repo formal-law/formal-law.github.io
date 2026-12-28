@@ -1,4 +1,4 @@
-import { address, codeLines, ruleLines, sourceOf } from './book.mjs';
+import { address, codeLines, codeTokens, referencedLines, ruleLines, sourceOf } from './book.mjs';
 
 export function el(tag, cls, text) {
   const node = document.createElement(tag);
@@ -97,42 +97,53 @@ function sourceListing(law, source, sections, t) {
       line.append(reading);
     }
     line.append(number, code);
+    // Let tightly written argument lists wrap between fields. A wbr
+    // adds no spaces or control characters to the copied source.
+    function appendSource(text) {
+      let start = 0;
+      for (const match of text.matchAll(/,(?=\S)/gu)) {
+        code.append(text.slice(start, match.index + 1), el('wbr'));
+        start = match.index + 1;
+      }
+      code.append(text.slice(start));
+    }
     let last = 0;
-    const tokens = /"(?:[^"]|"")*"|#[^\n]*|[\p{L}\d_]+/gu;
-    for (const match of row.text.matchAll(tokens)) {
-      const word = match[0];
-      const end = match.index + word.length;
+    for (const {word, start, end, call, declaration} of codeTokens(row)) {
       let node;
       if (word[0] === '"') {
         node = el('span', 'citation');
         let offset = 0;
-        for (const ref of match.index === row.text.indexOf('"') ? row.refs : []) {
+        for (const ref of start === row.text.indexOf('"') ? row.refs : []) {
           if (!sections.has(ref.id) || sections.has(ref.id + '~2')) continue;
           const a = link(address(law.id, ref.id), ref.id, 'citation');
           node.append(word.slice(offset, ref.start), label(a, t('sectionLink') + ' ' + ref.id));
           offset = ref.start + ref.id.length;
         }
         node.append(word.slice(offset));
-      } else if (declarations.has(word) && row.text[end] === '(') {
-        if (declarations.get(word) === row.line) {
+      } else if (declarations.has(word) && (declaration || call)) {
+        if (declaration) {
           node = label(el('button', 'definition', word), t('usesLink'));
           node.dataset.uses = word;
         } else {
-          node = link(address(law.id, 'code', declarations.get(word)), word, 'call');
+          const target = declarations.get(word);
+          node = link(address(law.id, 'code', target), word, 'call');
+          node.title = lines[target - 1].text;
+          if (inline) node.dataset.declaration = target;
         }
       } else if (['הגדרה', 'נתון', 'קטגוריה', 'לפי', 'אם', 'הנחה', 'סוג', 'יחידה', 'אינו', 'או', 'וגם', 'קיים'].includes(word)) {
         node = el('b', '', word);
       }
       if (node) {
-        code.append(row.text.slice(last, match.index), node);
+        appendSource(row.text.slice(last, start));
+        code.append(node);
         last = end;
       }
     }
-    code.append(row.text.slice(last));
+    appendSource(row.text.slice(last));
     if (!inline) anchor(line, href, t);
     return line;
   }
-  return { lines, renderLine };
+  return { lines, declarations, renderLine };
 }
 
 export function renderCode(article, law, source, rows, t) {
@@ -141,6 +152,43 @@ export function renderCode(article, law, source, rows, t) {
   article.append(el('p', 'disclosure', t('model')), listing);
   for (const row of lines) listing.append(renderLine(row));
   return lines;
+}
+
+// Use only the exact declaration lines. A field name cannot establish
+// a qualification, and an anonymous field supplies no role to infer.
+function showReferences(panel, span, source, t) {
+  const used = referencedLines(span, source.declarations);
+  if (!used.length) return;
+  const details = el('details', 'references');
+  const summary = el('summary');
+  const caption = el('span', '', t('references'));
+  caption.dir = 'auto';
+  summary.append(icon('down'), caption, el('bdi', '', used.length));
+  details.append(summary);
+  details.ontoggle = () => {
+    if (!details.open || details.childElementCount > 1) return;
+    for (const number of used) {
+      const line = source.renderLine(source.lines[number - 1], true);
+      line.dataset.declaration = number;
+      details.append(line);
+    }
+  };
+  // Pair a declaration with *all* uses in this excerpt, including
+  // calls whose arguments appear in different orders.
+  function mark(event) {
+    const active = event.target.closest('[data-declaration]')?.dataset.declaration;
+    for (const node of panel.querySelectorAll('[data-declaration]')) {
+      node.classList.toggle('related', node.dataset.declaration === active);
+    }
+  }
+  function clear() {
+    for (const node of panel.querySelectorAll('.related')) node.classList.remove('related');
+  }
+  panel.addEventListener('focusin', mark);
+  panel.addEventListener('focusout', clear);
+  panel.addEventListener('pointerover', mark);
+  panel.addEventListener('pointerleave', clear);
+  panel.append(details);
 }
 
 // Share the index for this reading view, without fetching the code until
@@ -173,6 +221,7 @@ function comparison(law, sections, t) {
         }
         const span = ruleLines(source.lines, rule);
         panel.replaceChildren(...span.map(row => source.renderLine(row, true)));
+        showReferences(panel, span, source, t);
       } catch {
         panel.textContent = t('codeError');
         const retry = el('button', 'retryCode', t('retry'));

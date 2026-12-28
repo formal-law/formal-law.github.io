@@ -8,7 +8,7 @@
       ],
       "reader.css": [
         "reader.css",
-        "629b94196e01e4f44ce4aa7357161c925880d3fe1976d5a1dc44bcd5c2d633f4"
+        "f9ff7dbf136823e6ec4f121b8062b211729cbbb94bd11b2a1bc987bf04c7776f"
       ],
       "reader.mjs": [
         "reader.mjs",
@@ -16,19 +16,19 @@
       ],
       "strings.mjs": [
         "strings.mjs",
-        "6113898104f6c91e8e10a42fd6a23c681f5c25adc9b782af3549673d96f0b6c5"
+        "165a9d255dc5901368aef8bb21387b66a4698cb53222f91e3eca9e871af1fa8f"
       ],
       "book.mjs": [
         "book.mjs",
-        "6c31201e38f6d42d27e484f274de5890ad0633b256b2eacbda2dd90f90da926d"
+        "74542fc491fa741dacbdf337b8e742442542360113b01890755efb4c8291f141"
       ],
       "render.mjs": [
         "render.mjs",
-        "522c254aef4530ad88a7a7d19b0357d70b11276d01156622b323728a82e5fd44"
+        "f2f72b267c18492c4920d81def24269238fdd204a420f0b6440de30981c286b6"
       ],
       "query.mjs": [
         "query.mjs",
-        "247c5a703e05110504dbae4a8c27785cfabd7663116d1582fb2aef261626e72d"
+        "e8471fab9c51c91bc7bae856bb30050cb95d9f5f16ce8016ab9ebaf3b10b735d"
       ],
       "search.mjs": [
         "search.mjs",

@@ -1,4 +1,4 @@
-import { address, codeLines, fold, sections } from './book.mjs';
+import { address, codeLines, codeTokens, fold, sections } from './book.mjs';
 
 const fields = new Map(Object.entries({
   law: 'law', חוק: 'law', section: 'section', סעיף: 'section',
@@ -89,11 +89,10 @@ export function* results(query, law, source) {
       if (term.field === 'cites') return term.exclude !== row.refs.some(ref => ref.id === term.value);
       if (term.field === 'kind') return matches(term, row.kind, true);
       if (term.field === 'rule') return matches(term, fold(row.rule));
-      // Look for a call in the body, excluding declaration names, comments and labels.
-      const body = row.text.replace(/^(?:נתון|הגדרה)\s+\S+?\(/u, '(')
-        .replace(/"[^"]*"/g, '').split('#')[0];
-      const calls = body.matchAll(/([\p{L}_\d]+)\(/gu);
-      return term.exclude !== Array.from(calls).some(m => fold(m[1]) === term.value);
+      for (const {word, call} of codeTokens(row)) {
+        if (call && fold(word) === term.value) return !term.exclude;
+      }
+      return term.exclude;
     });
     if (ok) yield { href: address(law.id, 'code', row.line), caption: '#' + row.line, text: row.text };
   }

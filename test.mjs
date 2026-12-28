@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { address, codeLines, fold, locationOf, ruleLines, sections } from './book.mjs';
+import { address, codeLines, fold, locationOf, referencedLines, ruleLines, sections } from './book.mjs';
 import { includesLaw, parseQuery, results } from './query.mjs';
 
 const law = { id: 'א-ב', title: 'Book Alpha' };
@@ -62,6 +62,24 @@ test('formal comparisons span all clauses with their original line numbers', () 
   assert.throws(() => ruleLines(lines.slice(0, 2), lines[1]));
 });
 
+test('Hebrew abbreviations stay intact in calls and use searches', () => {
+  const text = [
+    'נתון דוח_מע״מ(אדם) פתוח',
+    'נתון צד_ג׳(אדם) סגור',
+    'הגדרה חיוב(מ:אדם) כאשר צד_ג׳(מ)',
+    '  לפי "1 דוח_מע״מ(מ)" אם דוח_מע״מ(מ) וגם צד_ג׳(מ)',
+    '  לפי "2 דוח_מע״מ(מ)" אם חיוב(מ) # דוח_מע״מ(מ)'
+  ].join('\n');
+  const lines = [...codeLines(text)];
+  const declared = new Map(lines.filter(r => r.name).map(r => [r.name, r.line]));
+  assert.deepEqual(referencedLines(ruleLines(lines, lines[2]), declared), [2, 1]);
+  const uses = name => [...results(parseQuery('uses:' + name), law, text)].map(r => r.caption);
+  assert.deepEqual(uses('דוח_מע״מ'), ['#4']);
+  assert.deepEqual(uses('צד_ג׳'), ['#3', '#4']);
+  assert.deepEqual(uses('חיוב'), ['#5']);
+  assert.deepEqual(uses('מ'), []);
+});
+
 test('readings are searchable by wording with deep links to their definitions', () => {
   const source = [{line: 11, body: [['strong', 'Heading'], ['ol', ['li', 'red ', ['a', 2, 'blue']]],
     ['section', '19']]}];
@@ -78,6 +96,9 @@ function checkRules(code, readings, ids, library = []) {
   const lines = Array.from(codeLines(code));
   const heads = lines.filter(r => r.name);
   const declarations = new Set(heads.map(r => r.line));
+  const byName = new Map(heads.map(r => [r.name, r.line]));
+  assert.equal(byName.size, heads.length);
+  const linked = new Set();
   const rules = heads.filter(r => r.kind === 'rule' && !library.includes(r.line));
   assert.equal(rules.length + library.length, heads.filter(r => r.kind === 'rule').length);
   assert.equal(readings.length, rules.length);
@@ -85,7 +106,11 @@ function checkRules(code, readings, ids, library = []) {
     if (typeof token === 'string') return;
     const [tag, ...children] = token;
     if (tag === 'section') return assert(ids.has(children[0]));
-    if (tag === 'a') assert(declarations.has(children.shift()));
+    if (tag === 'a') {
+      const line = children.shift();
+      assert(declarations.has(line));
+      linked.add(line);
+    }
     else assert(['div', 'small', 'strong', 'bdi', 'ol', 'li', 'table', 'thead', 'tbody', 'tr', 'th', 'td'].includes(tag));
     children.forEach(check);
   }
@@ -99,7 +124,12 @@ function checkRules(code, readings, ids, library = []) {
     }
     assert(['planned', 'structured', 'explicit'].includes(reading.kind));
     assert(reading.body.length);
+    linked.clear();
     reading.body.forEach(check);
+    linked.delete(reading.line);
+    // The register export resolves calls from parsed terms independently
+    // of the site's source tokenizer. Check agreement in both directions.
+    assert.deepEqual(new Set(referencedLines(span, byName)), linked, reading.name);
   }
 }
 

@@ -6,6 +6,8 @@ The [Israeli lawbook](https://formal-law.github.io/israel/) opens in Hebrew. Whi
 
 **Show formal rule** opens the published definition and all its clauses under a reading. Use this to check a participant’s position, a negation or the scope of an exception. The panel uses the original lines from the same code volume as the Code tab, including any declarations or comments between clauses. Line numbers open the surrounding source. Closing the panel leaves the reading in place.
 
+Expand **Referenced inputs and rules** under the code to see each declaration once, in order of first use. In the [two partners example](https://formal-law.github.io/israel/#/חוק-שיפוט-בענייני-התרת-נישואין-מקרים-מיוחדים-וסמכות-בין-לאומית/reading/43), compare the order of applicant and respondent at line 41 with both uses at line 44. Hover over a name or focus it with the keyboard to highlight the corresponding calls and declaration together. The line number opens the full source. An unnamed position in the model will still have only its type.
+
 **Code** opens the law’s Hereby source. Follow a call to its declaration, click a declaration to find calls, or follow a numbered citation back to the text. The book icon beside a definition opens its Hebrew reading. The code icon beside a section finds clauses naming that section. If a number occurs twice, the reader leaves the citation unlinked.
 
 See the [Hebrew wording review](HEBREW.md), [follow-up on participants and dates](HEBREW-TIME.md), [test of participant labels](HEBREW-ROLES.md) and [names versus assertions](HEBREW-LABELS.md) for paired examples, blind reading exercises, remaining ambiguities and instructions for comparing two exports.

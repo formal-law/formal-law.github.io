@@ -245,6 +245,7 @@ dialog::backdrop,.shade{background:#11293566}
 .wording small{font:normal .84em/1.6 UI,Arial,sans-serif;color:var(--muted)}
 .wording>div:first-child:has(>strong:only-child){margin-bottom:.3rem}
 .wording>strong:first-child,.wording>div>strong:first-child{color:var(--navy);font-weight:700}
+.wording li:has(>a>small){text-wrap:pretty}
 .term{color:inherit;text-decoration:underline dotted #91b0a9;text-underline-offset:.26em}
 .term:hover{color:var(--teal);text-decoration:underline}
 .sectionRef{display:inline-block;color:#8a4c20;margin-inline-start:.65rem;white-space:nowrap;font:.88rem/1.5 UI,Arial,sans-serif}
@@ -256,6 +257,17 @@ dialog::backdrop,.shade{background:#11293566}
 .ruleSource:hover{text-decoration:underline}
 .excerpt{margin-top:.45rem;padding:.8rem .45rem .8rem 1rem;border-inline-start:3px solid var(--teal);background:var(--side)}
 .excerpt .line.rule{margin-top:0}
+.references{margin:.65rem .4rem 0;border-top:1px solid var(--rule)}
+.references summary{display:flex;align-items:center;gap:.45rem;padding:.65rem 0 0;color:var(--teal);font-size:.9em;font-weight:700;list-style:none}
+.references summary svg{width:1rem;height:1rem;flex:none}
+.references[open] summary{padding-bottom:.5rem}
+.references[open] summary svg{transform:rotate(180deg)}
+.references summary bdi{padding:.04rem .45rem;background:var(--tint);border-radius:1rem;font-variant-numeric:tabular-nums}
+.references .line{background:var(--paper);padding:.15rem .35rem;margin-block:.16rem}
+.references .line.libraryRule{margin-top:.16rem}
+.references .line.libraryRule::after{display:none}
+.excerpt .related{background:#ffefbd}
+.excerpt .call.related{text-decoration:underline}
 .retryCode{display:inline-flex;color:var(--teal);padding:.1rem .55rem;text-decoration:underline}
 .ruleSource svg,.readRule svg{width:1.05rem;height:1.05rem}
 .readRule{position:absolute;top:.15rem;right:-1.75rem;display:flex;color:var(--teal);padding:.25rem}

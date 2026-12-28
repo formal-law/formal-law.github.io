@@ -90,6 +90,34 @@ export function* codeLines(source) {
   }
 }
 
+// Names may contain geresh or gershayim. Tokenize labels and comments
+// whole so that code, uses: searches and inline references agree.
+export function* codeTokens(row) {
+  const tokens = /"(?:[^"]|"")*"|#[^\n]*|[\p{L}\p{M}\d_׳״]+/gu;
+  let head = row.name;
+  for (const match of row.text.matchAll(tokens)) {
+    const word = match[0], start = match.index, end = start + word.length;
+    const applied = row.text[end] === '(';
+    const declaration = applied && word === head;
+    if (declaration) head = undefined;
+    yield { word, start, end, declaration, call: applied && !declaration && word[0] !== '"' };
+  }
+}
+
+// Return each direct dependency once in order of first use. The rule's
+// own signature already appears above its clauses, even for recursion.
+export function referencedLines(span, declarations) {
+  const used = new Set();
+  for (const row of span) {
+    if (row.kind !== 'clause' && row !== span[0]) continue;
+    for (const token of codeTokens(row)) {
+      if (token.call && declarations.has(token.word)) used.add(declarations.get(token.word));
+    }
+  }
+  used.delete(span[0].line);
+  return [...used];
+}
+
 // A reading points to one definition in the published source. Keep the
 // uninterrupted span through its last clause, including intervening inputs.
 export function ruleLines(lines, reading) {
