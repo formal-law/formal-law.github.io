@@ -1,4 +1,4 @@
-import { address, codeLines } from './book.mjs';
+import { address, codeLines, ruleLines, sourceOf } from './book.mjs';
 
 export function el(tag, cls, text) {
   const node = document.createElement(tag);
@@ -80,13 +80,10 @@ export function renderText(article, law, rows, t) {
 }
 
 // Keep each source line verbatim, linking only declared local identifiers.
-export function renderCode(article, law, source, rows, t) {
+function sourceListing(law, source, sections, t) {
   const lines = Array.from(codeLines(source));
   const declarations = new Map(lines.filter(r => r.name).map(r => [r.name, r.line]));
-  const sections = new Set(rows.map(row => row.id));
-  const listing = el('div', 'listing');
-  article.append(el('p', 'disclosure', t('model')), listing);
-  for (const row of lines) {
+  function renderLine(row, inline = false) {
     const line = el('div', 'line ' + row.kind);
     const href = address(law.id, 'code', row.line);
     const code = el('code');
@@ -94,7 +91,7 @@ export function renderCode(article, law, source, rows, t) {
     if (law.library?.includes(row.line)) {
       line.classList.add('libraryRule');
       line.dataset.label = t('shared');
-    } else if (row.kind === 'rule') {
+    } else if (!inline && row.kind === 'rule') {
       const reading = label(link(address(law.id, 'reading', row.line), '', 'readRule'), t('readRule'));
       reading.append(icon('book'));
       line.append(reading);
@@ -132,10 +129,70 @@ export function renderCode(article, law, source, rows, t) {
       }
     }
     code.append(row.text.slice(last));
-    anchor(line, href, t);
-    listing.append(line);
+    if (!inline) anchor(line, href, t);
+    return line;
   }
+  return { lines, renderLine };
+}
+
+export function renderCode(article, law, source, rows, t) {
+  const { lines, renderLine } = sourceListing(law, source, new Set(rows.map(row => row.id)), t);
+  const listing = el('div', 'listing');
+  article.append(el('p', 'disclosure', t('model')), listing);
+  for (const row of lines) listing.append(renderLine(row));
   return lines;
+}
+
+// Share the index for this reading view, without fetching the code until
+// someone asks for it. Failed loads can be retried without losing the passage.
+function comparison(law, sections, t) {
+  let source;
+  return (rule, section) => {
+    const actions = el('div', 'ruleActions');
+    const toggle = el('button', 'compareRule');
+    const jump = link(address(law.id, 'code', rule.line), '', 'ruleSource');
+    jump.append(icon('code'), t('codeLine') + ' ' + rule.line);
+    const panel = el('div', 'listing excerpt');
+    panel.id = 'source-' + rule.line;
+    toggle.setAttribute('aria-controls', panel.id);
+    function expand(open) {
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.replaceChildren(icon('down'), t(open ? 'hideCode' : 'showCode'));
+    }
+    expand(false);
+    async function load() {
+      if (panel.childElementCount || panel.hasAttribute('aria-busy')) return;
+      panel.setAttribute('aria-busy', 'true');
+      panel.textContent = t('loading');
+      try {
+        if (!source) {
+          const text = await sourceOf(law, 'code');
+          if (!panel.isConnected) return;
+          source ??= sourceListing(law, text, sections, t);
+        }
+        const span = ruleLines(source.lines, rule);
+        panel.replaceChildren(...span.map(row => source.renderLine(row, true)));
+      } catch {
+        panel.textContent = t('codeError');
+        const retry = el('button', 'retryCode', t('retry'));
+        retry.onclick = () => {
+          toggle.focus({preventScroll: true});
+          panel.replaceChildren();
+          load();
+        };
+        panel.append(retry);
+      } finally {
+        panel.removeAttribute('aria-busy');
+      }
+    }
+    toggle.onclick = () => {
+      expand(panel.hidden);
+      if (!panel.hidden) load();
+    };
+    actions.append(toggle, jump);
+    section.append(actions, panel);
+  };
 }
 
 // Only a small set of display nodes is accepted. Addresses are built here,
@@ -143,6 +200,7 @@ export function renderCode(article, law, source, rows, t) {
 export function renderReadings(article, law, rules, rows, t) {
   const definitions = new Set(rules.map(r => r.line));
   const sections = new Map(rows.map(r => [r.id, r]));
+  const addComparison = comparison(law, sections, t);
   function render(part) {
     if (typeof part === 'string') return part;
     const [tag, ...children] = part;
@@ -185,10 +243,9 @@ export function renderReadings(article, law, rules, rows, t) {
     const section = el('section', 'passage');
     const wording = el('div', 'wording ' + rule.kind);
     wording.append(...rule.body.map(render));
-    const source = link(address(law.id, 'code', rule.line), '', 'ruleSource');
-    source.append(icon('code'), t('codeLine') + ' ' + rule.line);
-    section.append(wording, source);
+    section.append(wording);
     if (rule.kind === 'explicit') section.append(el('p', 'disclosure', t('explicit')));
+    addComparison(rule, section);
     anchor(section, address(law.id, 'reading', rule.line), t);
     article.append(section);
   }

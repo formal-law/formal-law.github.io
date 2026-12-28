@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { address, codeLines, fold, locationOf, sections } from './book.mjs';
+import { address, codeLines, fold, locationOf, ruleLines, sections } from './book.mjs';
 import { includesLaw, parseQuery, results } from './query.mjs';
 
 const law = { id: 'א-ב', title: 'Book Alpha' };
@@ -51,6 +51,17 @@ test('structural code filters and syntax errors', () => {
   }
 });
 
+test('formal comparisons span all clauses with their original line numbers', () => {
+  const text = code.replace('# test(x)', '# note\nנתון x(y)\n  לפי "2" אם x(y)\n# following');
+  const lines = [...codeLines(text)];
+  const span = ruleLines(lines, {line: 2, name: 'first'});
+  assert.deepEqual(span.map(r => r.line), [2, 3, 4, 5, 6]);
+  assert.deepEqual(span.map(r => r.text), text.split('\n').slice(1, 6));
+  assert.throws(() => ruleLines(lines, {line: 2, name: 'second'}));
+  assert.throws(() => ruleLines(lines, {line: 1, name: 'test'}));
+  assert.throws(() => ruleLines(lines.slice(0, 2), lines[1]));
+});
+
 test('readings are searchable by wording with deep links to their definitions', () => {
   const source = [{line: 11, body: [['strong', 'Heading'], ['ol', ['li', 'red ', ['a', 2, 'blue']]],
     ['section', '19']]}];
@@ -64,7 +75,8 @@ test('readings are searchable by wording with deep links to their definitions', 
 });
 
 function checkRules(code, readings, ids, library = []) {
-  const heads = Array.from(codeLines(code)).filter(r => r.name);
+  const lines = Array.from(codeLines(code));
+  const heads = lines.filter(r => r.name);
   const declarations = new Set(heads.map(r => r.line));
   const rules = heads.filter(r => r.kind === 'rule' && !library.includes(r.line));
   assert.equal(rules.length + library.length, heads.filter(r => r.kind === 'rule').length);
@@ -80,6 +92,11 @@ function checkRules(code, readings, ids, library = []) {
   for (const [i, reading] of readings.entries()) {
     assert.equal(reading.line, rules[i].line);
     assert.equal(reading.name, rules[i].name);
+    const span = ruleLines(lines, reading);
+    assert.equal(span.at(-1).kind, 'clause');
+    for (const row of span) {
+      if (row.kind === 'clause') assert.equal(row.rule, reading.name);
+    }
     assert(['planned', 'structured', 'explicit'].includes(reading.kind));
     assert(reading.body.length);
     reading.body.forEach(check);

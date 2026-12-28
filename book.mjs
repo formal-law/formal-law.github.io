@@ -90,6 +90,20 @@ export function* codeLines(source) {
   }
 }
 
+// A reading points to one definition in the published source. Keep the
+// uninterrupted span through its last clause, including intervening inputs.
+export function ruleLines(lines, reading) {
+  const first = reading.line - 1;
+  const head = lines[first];
+  if (head?.kind !== 'rule' || head.name !== reading.name) throw Error('Mismatched rule');
+  let last = first;
+  for (let i = first + 1; i < lines.length && lines[i].kind !== 'rule'; i++) {
+    if (lines[i].kind === 'clause') last = i;
+  }
+  if (last === first) throw Error('Missing clauses');
+  return lines.slice(first, last + 1);
+}
+
 export async function readJSON(path) {
   const response = await fetch(path);
   if (!response.ok) throw new Error('Could not load ' + path);

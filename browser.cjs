@@ -37,8 +37,28 @@ async function check(browser, root) {
   const first = page.locator('.passage').first();
   const href = await first.locator('.copy').getAttribute('href');
   const term = (await first.locator('strong').first().innerText()).match(/\p{L}+/u)[0];
+  const toggle = first.locator('.compareRule');
+  const panel = first.locator('.excerpt');
+  const before = page.url();
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+  assert.equal(await toggle.getAttribute('aria-controls'), await panel.getAttribute('id'));
+  // When the code fetch fails, retry in place and preserve the reading link.
+  await page.route('**/volumes/*.json', route => route.abort(), {times: 1});
+  await toggle.press('Enter');
+  await first.locator('.retryCode').click();
+  await panel.locator('.clause').first().waitFor();
+  assert.equal(page.url(), before);
+  const comparison = await panel.locator('code').allTextContents();
+  const lineNumbers = await panel.locator('.lineNo').allTextContents();
+  assert.equal(await panel.locator('[id]').count(), 0);
+  await toggle.click();
+  assert(await panel.isHidden());
+  await toggle.click();
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
   await first.locator('.ruleSource').click();
   await page.waitForSelector('.rule.selected');
+  const full = await page.locator('.listing .line code').allTextContents();
+  assert.deepEqual(comparison, lineNumbers.map(n => full[Number(n) - 1]));
   assert.equal(await page.locator('#readingTab').getAttribute('href'), href);
   await page.click('.rule.selected .readRule');
   await page.waitForSelector('.passage.selected');
@@ -100,6 +120,9 @@ async function check(browser, root) {
   await checkNumber();
   await page.click('#readingTab');
   await page.waitForSelector('.passage');
+  await first.getByRole('button', {name: 'Show formal rule'}).click();
+  await panel.locator('.clause').first().waitFor();
+  assert(await panel.evaluate(n => n.scrollWidth <= n.clientWidth));
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   console.log('RTL numbering, readings, law, paragraph, table of contents, query, definition, citation, history and mobile controls.');
   // The source remains addressable when a helper leaves the reading list.

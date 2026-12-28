@@ -4,6 +4,8 @@ The [Israeli lawbook](https://formal-law.github.io/israel/) opens in Hebrew. Whi
 
 **Rules in words** presents the definitions in Hebrew using the [Hebrew renderer](https://github.com/formal-law/reader/tree/main/register) and the [Israeli register’s vocabulary](https://github.com/formal-law/israel/tree/main/reader). Follow a term to its definition or input, a section number or appendix heading to the law, or a code line to inspect the rule. The renderer keeps identifiers when vocabulary for a specific declaration is missing. Some rules require the explicit form to show all their conditions. Shared calendar calculations stay in Code. A link to an earlier reading of a helper opens that source line. Each reading has a copyable link.
 
+**Show formal rule** opens the published definition and all its clauses under a reading. Use this to check a participant’s position, a negation or the scope of an exception. The panel uses the original lines from the same code volume as the Code tab, including any declarations or comments between clauses. Line numbers open the surrounding source. Closing the panel leaves the reading in place.
+
 **Code** opens the law’s Hereby source. Follow a call to its declaration, click a declaration to find calls, or follow a numbered citation back to the text. The book icon beside a definition opens its Hebrew reading. The code icon beside a section finds clauses naming that section. If a number occurs twice, the reader leaves the citation unlinked.
 
 See the [Hebrew wording review](HEBREW.md), [follow-up on participants and dates](HEBREW-TIME.md) and [test of participant labels](HEBREW-ROLES.md) for paired examples, blind reading exercises, remaining ambiguities and instructions for comparing two exports.

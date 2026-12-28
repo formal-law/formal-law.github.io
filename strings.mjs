@@ -11,6 +11,8 @@ const strings = {
     'Automatic Hebrew readings of the code. Language models wrote the rules. No lawyer has reviewed them.'],
   explicit: ['לכלל זה מוצג ניסוח מפורש כדי לשמור על מבנה התנאים.', 'This rule uses explicit wording to preserve its conditions.'],
   readRule: ['קריאת הכלל במילים', 'Read this rule in words'], codeLine: ['שורת קוד', 'Code line'],
+  showCode: ['הצגת הכלל בקוד', 'Show formal rule'], hideCode: ['הסתרת הקוד', 'Hide formal rule'],
+  codeError: ['לא ניתן להציג את הקוד.', 'Could not show the formal rule.'],
   findRule: ['שם הכלל או שורת קוד…', 'Rule name or line…'],
   text: ['נוסח החוק', 'Law text'], code: ['קוד', 'Code'], link: ['קישור לחוק', 'Law link'],
   copyLaw: ['העתקת קישור לחוק', 'Copy law link'], copy: ['העתקת קישור', 'Copy link'],

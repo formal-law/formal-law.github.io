@@ -248,7 +248,15 @@ dialog::backdrop,.shade{background:#11293566}
 .term{color:inherit;text-decoration:underline dotted #91b0a9;text-underline-offset:.26em}
 .term:hover{color:var(--teal);text-decoration:underline}
 .sectionRef{display:inline-block;color:#8a4c20;margin-inline-start:.65rem;white-space:nowrap;font:.88rem/1.5 UI,Arial,sans-serif}
-.ruleSource{display:inline-flex;align-items:center;gap:.4rem;color:var(--teal);font-size:.85rem;margin-top:.85rem}
+.ruleActions{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem 1.25rem;color:var(--teal);font-size:.85rem;margin-top:.75rem}
+.ruleSource,.compareRule{display:inline-flex;align-items:center;gap:.4rem;min-height:2rem}
+.compareRule{font-weight:700;padding:0 .35rem;margin-inline-start:-.35rem}
+.compareRule svg{width:.95rem;height:.95rem}
+.compareRule[aria-expanded=true] svg{transform:rotate(180deg)}
+.ruleSource:hover{text-decoration:underline}
+.excerpt{margin-top:.45rem;padding:.8rem .45rem .8rem 1rem;border-inline-start:3px solid var(--teal);background:var(--side)}
+.excerpt .line.rule{margin-top:0}
+.retryCode{display:inline-flex;color:var(--teal);padding:.1rem .55rem;text-decoration:underline}
 .ruleSource svg,.readRule svg{width:1.05rem;height:1.05rem}
 .readRule{position:absolute;top:.15rem;right:-1.75rem;display:flex;color:var(--teal);padding:.25rem}
 #toolbar a{white-space:nowrap}
@@ -273,7 +281,7 @@ dialog::backdrop,.shade{background:#11293566}
   #size{margin-inline-end:0}
 }
 @media (max-width:350px){#size{display:none}}
-@media print{.ruleSource,.readRule{display:none}}
+@media print{.ruleActions,.readRule{display:none}}
 
 .line.libraryRule{margin-top:2.5rem}
 .libraryRule::after{content:attr(data-label);position:absolute;inset-inline-start:0;bottom:100%;
