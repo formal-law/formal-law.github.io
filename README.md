@@ -8,7 +8,7 @@ The [Israeli lawbook](https://formal-law.github.io/israel/) opens in Hebrew. Whi
 
 **Code** opens the law’s Hereby source. Follow a call to its declaration, click a declaration to find calls, or follow a numbered citation back to the text. The book icon beside a definition opens its Hebrew reading. The code icon beside a section finds clauses naming that section. If a number occurs twice, the reader leaves the citation unlinked.
 
-See the [Hebrew wording review](HEBREW.md), [follow-up on participants and dates](HEBREW-TIME.md) and [test of participant labels](HEBREW-ROLES.md) for paired examples, blind reading exercises, remaining ambiguities and instructions for comparing two exports.
+See the [Hebrew wording review](HEBREW.md), [follow-up on participants and dates](HEBREW-TIME.md), [test of participant labels](HEBREW-ROLES.md) and [names versus assertions](HEBREW-LABELS.md) for paired examples, blind reading exercises, remaining ambiguities and instructions for comparing two exports.
 
 ## Queries
 
