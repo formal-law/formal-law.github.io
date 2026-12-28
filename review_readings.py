@@ -29,7 +29,7 @@ def render(rule):
     return ''.join(map(part, rule['body'])).strip(), links
 
 
-def changes(before, after, stats):
+def changes(before, after, stats, *, follow_up=False):
     with gzip.open(before) as old, gzip.open(after) as new:
         if json.loads(next(old)) != json.loads(next(new)):
             raise ValueError('Different editions')
@@ -40,6 +40,9 @@ def changes(before, after, stats):
             if left != right:
                 raise ValueError(f'Source or library changed in {law}')
             bucket = rank(law) % 10
+            if follow_up:
+                # Keep the earlier tuning and review titles out of this draw.
+                bucket = rank('next/' + law) % 10 if bucket < 7 else 10
             stats[bucket]['laws'] += 1
             candidates = []
             for r, s in zip(first, second, strict=True):
@@ -73,18 +76,40 @@ def topics(old, new):
         yield 'value'
 
 
-def panels(before, after, out):
-    stats = [Counter() for _ in range(10)]
-    pools = {k: [] for k in ('general', 'count', 'conjunction', 'alternatives', 'absence', 'value')}
-    for bucket, candidates in changes(before, after, stats):
-        if bucket < 8:
+def follow_up_topics(old, new):
+    if new.count(' · ') < old.count(' · '):
+        yield 'fields'
+    if new.count(' שבו ') + new.count(' שבה ') > old.count(' שבו ') + old.count(' שבה '):
+        yield 'relative'
+    if new.count(' וכן ') > old.count(' וכן ') and new.count('\n') < old.count('\n'):
+        yield 'pairs'
+    if new.count('הייחוס') > old.count('הייחוס'):
+        yield 'reference'
+    if any(new.count(s) > old.count(s) for s in ('אינו מוקדם מ', 'אינו מאוחר מ')):
+        yield 'calendar'
+
+
+def panels(before, after, out, follow_up=False):
+    stats = [Counter() for _ in range(11 if follow_up else 10)]
+    counts_by_topic = (dict(general=16, long=8, fields=4, relative=4, pairs=4, reference=4, calendar=4)
+                       if follow_up else dict(general=20, count=4, conjunction=4, alternatives=4, absence=4, value=4))
+    pools = {k: [] for k in counts_by_topic}
+    for bucket, candidates in changes(before, after, stats, follow_up=follow_up):
+        if bucket not in (8, 9):
             continue
         seen = set()
         for row in sorted(candidates, key=lambda p: rank(f'line/{p[0]}/{p[1]}')):
             law, line, old, new = row
-            if max(len(old), len(new)) > 650:
+            length = max(len(old), len(new))
+            if follow_up and bucket == 8 and 650 < length <= 1600:
+                categories = ['long']
+            elif length > 650:
                 continue
-            for k in ['general'] if bucket == 8 else topics(old, new):
+            elif bucket == 8:
+                categories = ['general']
+            else:
+                categories = follow_up_topics(old, new) if follow_up else topics(old, new)
+            for k in categories:
                 if k not in seen:
                     pools[k].append(row)
                     seen.add(k)
@@ -93,7 +118,7 @@ def panels(before, after, out):
         print(i, dict(counts))
     selected = {}
     for k, pool in pools.items():
-        n = 20 if k == 'general' else 4
+        n = counts_by_topic[k]
         available = (row for row in sorted(pool, key=lambda p: rank('law/' + p[0])) if row[0] not in selected)
         for _, row in zip(range(n), available):
             selected[row[0]] = (k, row)
@@ -116,5 +141,6 @@ if __name__ == '__main__':
     parser.add_argument('before', type=Path)
     parser.add_argument('after', type=Path)
     parser.add_argument('out', type=Path, help='New private directory for ballots and key')
+    parser.add_argument('--follow-up', action='store_true', help='Draw separate short, long and targeted samples')
     args = parser.parse_args()
-    panels(args.before, args.after, args.out)
+    panels(args.before, args.after, args.out, args.follow_up)

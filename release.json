@@ -8,7 +8,7 @@
       ],
       "reader.css": [
         "reader.css",
-        "5cc7f45ac0878c3bc9e1156f49ff317cc20644adea45acb876b2d1c6c9897129"
+        "6d503708ff981edb493f90f5a65d9a296203b29715e3779826dd9e8adf9fadbe"
       ],
       "reader.mjs": [
         "reader.mjs",
@@ -66,12 +66,12 @@
     "book": {
       "repository": "formal-law/lawbook-israel",
       "revision": "f65345ff6de5b8cfde4283985789f1cadabbddba",
-      "readings": "97c70e5f8361083ee083f759182edaacaf14c814ce67e6702ee200720abb1171"
+      "readings": "c7aaeef248cd152a9c1486fc772703bcbdf781b77c1a17b49cb6c0c11559a88e"
     },
     "renderer": {
       "hereby": "41b7ee3a8e0fb9aabb7ae875c2717729814eaa36",
-      "reader": "86278b9ad7272d73ed6227b8a46e1695300e9cc5",
-      "israel": "36779dba61937ac18ac351834da3e227475063e6",
+      "reader": "05f4f24a93568f3ea321e015a68ffbca1366072b",
+      "israel": "924cd5390159904df543113b659231414ca814f5",
       "lawbook-tools": "e547fb66d3f831c0053929778acbaaa048fa953b"
     },
     "publicPath": "israel",

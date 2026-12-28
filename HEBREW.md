@@ -1,5 +1,7 @@
 # Reading the Hebrew rules
 
+The [follow-up study](HEBREW-TIME.md) examines roles, dates and longer conditions in the next build.
+
 A reader should be able to tell **who is involved, which conditions go together and what each limit counts**. The unit of editing is a grammatical construction in the [shared renderer](https://github.com/formal-law/reader/tree/86278b9ad7272d73ed6227b8a46e1695300e9cc5/register). The renderer gets the parsed rule, its declarations and vocabulary. It needs no law identifier, section number or replacement paragraph.
 
 This review compares the Hebrew in **Rules in words** with the [earlier Pages build](https://github.com/formal-law/formal-law.github.io/blob/03ccb4a57275ca020a931f0b81aafd1967132550/release.json). Both use [the same lawbook](https://github.com/formal-law/lawbook-israel/tree/f65345ff6de5b8cfde4283985789f1cadabbddba). The examples describe what the formal rules say. Language models wrote the rules and conducted the review. No lawyer reviewed them.

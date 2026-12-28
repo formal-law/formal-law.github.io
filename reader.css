@@ -226,6 +226,14 @@ dialog::backdrop,.shade{background:#11293566}
 .wording ol ol{list-style-type:disc;font-size:.97em}
 .wording li::marker{color:var(--teal);font:normal .88em UI,Arial,sans-serif}
 .wording li+li{margin-top:.24rem}
+/* Each list belongs to the condition above it. Keep its edge visible
+   through long alternatives, without shrinking the type on each level. */
+.wording.structured ol ol{
+  border-inline-start:1px solid var(--rule);padding-inline-start:1.6rem;font-size:inherit
+}
+.wording.structured ol ol ol{list-style-type:circle}
+.wording.structured ol ol ol ol{list-style-type:square}
+.wording.structured li:has(>ol)+li{margin-top:.58rem}
 /* Planned lists carry their own hierarchical numbers, including when copied. */
 .wording.planned ol{list-style:none;padding-inline-start:1rem}
 .schedule{overflow:auto;margin-top:.8rem}
@@ -255,6 +263,9 @@ dialog::backdrop,.shade{background:#11293566}
   #toolbar,.querying #toolbar{gap:.5rem;padding-inline:.85rem}
   .readRule{right:-1.1rem}
   .wording{font-size:1.1rem}
+  .wording.structured ol ol{padding-inline-start:1.25rem}
+  .wording.structured ol ol ol ol{padding-inline-start:1.04rem}
+  .wording.structured ol ol li::marker{font-size:.7rem}
 }
 @media (max-width:400px){
   #toolbar,.querying #toolbar{gap:.3rem}
