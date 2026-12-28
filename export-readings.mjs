@@ -168,8 +168,7 @@ function compose(doc) {
         }
       } else {
         const text = result.text;
-        const joined = (phrase || lex.statement(rule.name)) && !result.coverage && text.startsWith('אם ');
-        body.push(title ? '' : joined ? ' ' : ' – ', ...parts(text), text.endsWith('</ol>') ? '' : '.', ...cite(0));
+        body.push(title ? '' : result.continuesHeading ? ' ' : ' – ', ...parts(text), text.endsWith('</ol>') ? '' : '.', ...cite(0));
       }
       return add('structured', body);
     }
