@@ -12,6 +12,8 @@ Expand **Referenced inputs and rules** under the code to see each declaration on
 
 See the [Hebrew wording review](HEBREW.md), [follow-up on participants and dates](HEBREW-TIME.md), [test of participant labels](HEBREW-ROLES.md), [returning to the original fields in lists](HEBREW-LISTS.md) and [names versus assertions](HEBREW-LABELS.md) for paired examples, blind reading exercises, remaining ambiguities and instructions for comparing two exports.
 
+See [inclusive cutoffs and amount comparisons](HEBREW-CUTOFFS.md) for the written resignation example and [the Hereby planner assessment](READING-DESIGN.md) for a trial of reusable roles, vocabulary and date policies.
+
 ## Queries
 
 Open **Query** to search one law or the collection. Select a passage before opening the panel to search for that phrase. Results arrive in groups of 40. All searches run locally in a browser worker. A broad search can download all the volumes for the selected view.
